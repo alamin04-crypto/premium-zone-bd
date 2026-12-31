@@ -151,7 +151,6 @@ footer a,footer button.flink{display:block;color:#d8d2ec;font-size:14.5px;margin
     <h1 id="heroTitle"></h1>
     <p id="heroSub"></p>
     <div class="pills" id="heroPills"></div>
-    <div class="ratebar" id="rateBar"></div>
   </section>
 
   <div class="toolbar">
@@ -247,7 +246,6 @@ const I18N = {
     heroS:"AI টুলস, সফটওয়্যার সাবস্ক্রিপশন ও ডিজিটাল অ্যাকাউন্ট — bKash/Nagad পেমেন্টে অর্ডার করুন, পেমেন্ট যাচাই হলেই ডেলিভারি।",
     pills:["⚡ <b>Instant</b> Delivery","🛡️ <b>Warranty</b> Support","💳 <b>bKash / Nagad</b>","💬 <b>WhatsApp</b> Support"],
     searchPh:"প্রোডাক্ট খুঁজুন…",showing:(a,b)=>`দেখানো হচ্ছে ${a} / ${b} টি প্রোডাক্ট`,all:"সব",inStock:n=>`${n} টি স্টকে আছে`,out:"স্টক শেষ",instant:"⚡ Instant",buy:"Buy Now",empty:"কোনো প্রোডাক্ট পাওয়া যায়নি। সার্চ/ফিল্টার বদলে দেখুন।",
-    rate:(r,m,e)=>`আজকের ডলার রেট: <b>1$ = ${r}৳</b> &nbsp;•&nbsp; ওয়েবসাইট রেট (+${m}%): <b>1$ = ${e}৳</b> — সব দাম USD ও BDT পাশাপাশি`,
     foot:"AI টুলস ও প্রিমিয়াম ডিজিটাল সাবস্ক্রিপশনের বিশ্বস্ত বাংলাদেশি স্টোর।",
     trust:[["⚡","ইনস্ট্যান্ট ডেলিভারি","পেমেন্ট যাচাইয়ের পর যত দ্রুত সম্ভব অ্যাকাউন্ট/কী ডেলিভারি দেওয়া হয়।"],["🛡️","ওয়ারেন্টি সাপোর্ট","প্রতিটি প্রোডাক্টের বিবরণে ওয়ারেন্টির শর্ত দেওয়া আছে।"],["💳","bKash / Nagad","সহজ মোবাইল পেমেন্ট — TrxID দিয়ে অর্ডার কনফার্ম করুন।"],["💬","সাপোর্ট","WhatsApp/Telegram-এ অর্ডার ও সমস্যার জন্য যোগাযোগ করুন।"]],
     offline:"লাইভ ডেটা লোড হয়নি — আগের প্রোডাক্ট লিস্ট দেখানো হচ্ছে।",retry:"আবার চেষ্টা করুন"},
@@ -256,7 +254,6 @@ const I18N = {
     heroS:"AI tools, software subscriptions and digital accounts — order with bKash/Nagad, delivery after payment verification.",
     pills:["⚡ <b>Instant</b> Delivery","🛡️ <b>Warranty</b> Support","💳 <b>bKash / Nagad</b>","💬 <b>WhatsApp</b> Support"],
     searchPh:"Search products…",showing:(a,b)=>`Showing ${a} of ${b} products`,all:"All",inStock:n=>`${n} in stock`,out:"Out of stock",instant:"⚡ Instant",buy:"Buy Now",empty:"No products found. Try a different search/filter.",
-    rate:(r,m,e)=>`Dollar rate: <b>$1 = ${r}৳</b> &nbsp;•&nbsp; Website rate (+${m}%): <b>$1 = ${e}৳</b> — prices shown in USD & BDT`,
     foot:"A trusted Bangladeshi store for AI tools and premium digital subscriptions.",
     trust:[["⚡","Instant Delivery","Account/key delivered as fast as possible after payment verification."],["🛡️","Warranty Support","Warranty terms are stated in each product description."],["💳","bKash / Nagad","Easy mobile payment — confirm your order with the TrxID."],["💬","Support","Reach us on WhatsApp/Telegram for orders and issues."]],
     offline:"Live data could not load — showing the saved product list.",retry:"Retry"}
@@ -408,8 +405,6 @@ function renderAll(){
   $("heroTitle").innerHTML = t().heroT;
   $("heroSub").textContent = t().heroS;
   $("heroPills").innerHTML = t().pills.map(p=>`<span class="pill">${p}</span>`).join("");
-  const eff = (rate()*(1+markup()/100)).toFixed(2).replace(/\.?0+$/,"");
-  $("rateBar").innerHTML = t().rate(rate(), markup(), eff);
   $("searchInput").placeholder = t().searchPh;
   $("topSearch").placeholder = t().searchPh;
   const notice = lang==="bn" ? settings.noticeBn : settings.noticeEn;
@@ -459,7 +454,7 @@ function openDetail(key, keepTab){
       <div class="cat">${esc(categoryOf(p))}</div>
       <h1 style="font-size:clamp(22px,4.5vw,32px);line-height:1.25">${esc(p.name)}</h1>
       <div class="badges"><span class="badge ${out?'out':''}">${out?esc(t().out):esc(t().inStock(p.stock))}</span>${p.instant!==false&&!out?`<span class="badge inst">${esc(t().instant)}</span>`:""}</div>
-      <div class="price"><span class="usd" style="font-size:30px">${fmtUsd(pr.usd)}</span><span class="bdt" style="font-size:21px">${fmtBdt(pr.bdt)}</span><span class="per">1$ = ${(rate()*(1+markup()/100)).toFixed(2)}৳</span></div>
+      <div class="price"><span class="usd" style="font-size:30px">${fmtUsd(pr.usd)}</span><span class="bdt" style="font-size:21px">${fmtBdt(pr.bdt)}</span></div>
       <button class="buy" style="padding:15px;font-size:16px" ${out?"disabled":""} onclick="openCheckout('${esc(p.key)}')">${out?esc(t().out):esc(t().buy)}</button>
       <div class="tabs">${tabs.map(([v,l])=>`<button class="tab ${detailTab===v?'on':''}" onclick="detailTab='${v}';openDetail('${esc(p.key)}',true)">${l}</button>`).join("")}</div>
       <div>${tabBody}</div>
@@ -493,7 +488,6 @@ function renderCheckout(){
       <div class="sumrow"><span>${esc(p.name)}</span></div>
       <div class="sumrow"><span class="mut">${bn?"দাম (USD)":"Price (USD)"}</span><b>${fmtUsd(pr.usd)}</b></div>
       <div class="sumrow"><span class="mut">${bn?"দাম (BDT) — পেমেন্ট করতে হবে":"Price (BDT) — amount to pay"}</span><b style="color:#f9a8d4">${fmtBdt(pr.bdt)}</b></div>
-      <div class="sumrow"><span class="mut">${bn?"রেট":"Rate"}</span><span>1$ = ${rate()}৳ + ${markup()}% = ${(rate()*(1+markup()/100)).toFixed(2)}৳</span></div>
     </div>
     <div class="err" id="coErr"></div>
     <div class="field"><label>${bn?"আপনার নাম":"Your Name"}</label><input id="coName" placeholder="${bn?"নাম লিখুন":"Enter name"}"></div>
