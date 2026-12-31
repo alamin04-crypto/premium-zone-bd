@@ -16,6 +16,7 @@ html[data-theme="orange-red"]{--bg:#160b06;--bg2:#211008;--card:#2b160c;--card2:
 html[data-theme="purple-gold"]{--bg:#120e1e;--bg2:#1a1430;--card:#221a3f;--card2:#2d2254;--mut:#b3a6d6;--a1:#a855f7;--a2:#f59e0b}
 body{transition:background .4s,color .4s}
 *{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
 body{background:var(--bg);color:var(--txt);font-family:"Hind Siliguri","Plus Jakarta Sans",sans-serif;-webkit-tap-highlight-color:transparent}
 a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;border:none}input,select,textarea{font-family:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
@@ -125,7 +126,8 @@ footer a,footer button.flink{display:block;color:#d8d2ec;font-size:14.5px;margin
 .annitem{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
 .annitem p{color:var(--mut);font-size:14px;line-height:1.55;margin-top:4px}
 @media(prefers-reduced-motion:reduce){.card{animation:none}.card:hover,.card:hover .thumb img{transform:none}}
-@media(max-width:560px){.signin{padding:10px 13px}.logo{font-size:16px}.logo small{display:none}.langbtn button{padding:5px 9px}}
+@media(max-width:680px){.searchbtn{display:none}.hbar{gap:7px}.logo{font-size:15px;gap:7px}.logo-mark{width:36px;height:36px;border-radius:11px}.logo small{display:none}.iconbtn{width:38px;height:38px}.langbtn button{padding:5px 8px;font-size:12px}.signin{padding:10px 12px;font-size:13px}}
+@media(max-width:430px){.bellbtn{display:none}.logo{font-size:14px}}
 </style>
 </head>
 <body>
@@ -137,8 +139,8 @@ footer a,footer button.flink{display:block;color:#d8d2ec;font-size:14.5px;margin
       <a class="logo" href="#" onclick="goHome(event)"><span class="logo-mark">PZ</span><span>Premium Zone BD<small>DIGITAL STORE</small></span></a>
       <div class="hsp"></div>
       <div class="langbtn"><button id="langBn" onclick="setLang('bn')">বাংলা</button><button id="langEn" onclick="setLang('en')">EN</button></div>
-      <button class="iconbtn" onclick="toggleSearch()" aria-label="Search">⌕</button>
-      <button class="iconbtn" onclick="openAnn()" aria-label="Announcements">🔔<span class="bell-dot"></span></button>
+      <button class="iconbtn searchbtn" onclick="toggleSearch()" aria-label="Search">⌕</button>
+      <button class="iconbtn bellbtn" onclick="openAnn()" aria-label="Announcements">🔔<span class="bell-dot"></span></button>
       <button class="signin" id="authBtn" onclick="openAuthOrAccount()">Login</button>
     </div>
     <div class="searchbar" id="searchBar"><div class="box"><span>⌕</span><input id="topSearch" placeholder="Search products…" oninput="syncSearch(this.value)"><button onclick="clearSearch()">×</button></div></div>
@@ -811,6 +813,7 @@ function openTerms(){
     <p style="color:var(--mut);line-height:1.75;white-space:pre-line">${esc(body)}</p>`);
 }
 
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ closeModal(); closeDrawer(); } });
 renderAll();
 initData();
 </script>
