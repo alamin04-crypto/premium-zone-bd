@@ -192,6 +192,19 @@ header{box-shadow:0 10px 34px rgba(0,0,0,.38)}
 .sheet.glass .field input:focus{border-bottom-color:var(--a1);background:rgba(255,255,255,.11);
   box-shadow:0 8px 22px color-mix(in srgb,var(--a1) 22%,transparent)}
 .sheet.glass .field label{letter-spacing:.04em}
+.ic{display:inline-flex;align-items:center;vertical-align:-4px;margin-right:7px;color:var(--a1)}
+.ic svg{width:19px;height:19px}
+.iconbtn .ic{margin:0;color:var(--txt)}
+.iconbtn .ic svg{width:20px;height:20px}
+.iconbtn:hover .ic{color:var(--a1)}
+h2 .ic svg{width:22px;height:22px}
+.authbadge{width:76px;height:76px;margin:2px auto 14px;border-radius:25px;background:var(--grad);
+  display:grid;place-items:center;color:#fff;position:relative;
+  box-shadow:0 18px 40px color-mix(in srgb,var(--a1) 45%,transparent),inset 0 1px 2px rgba(255,255,255,.45);
+  animation:floatOrb 5s ease-in-out infinite}
+.authbadge::after{content:"";position:absolute;inset:-9px;border-radius:31px;
+  border:1.5px solid color-mix(in srgb,var(--a1) 45%,transparent);opacity:.7}
+.authbadge svg{width:37px;height:37px}
 @media(prefers-reduced-motion:reduce){.hero:after,.drawer.open .panel,.modal.open .sheet{animation:none}.card::after{display:none}}
 @media(prefers-reduced-motion:reduce){.card{animation:none}.card:hover,.card:hover .thumb img{transform:none}}
 @media(max-width:680px){.searchbtn,.bellbtn{display:none}.hbar{gap:7px}.logo{font-size:15px;gap:7px}.logo-mark{width:36px;height:36px;border-radius:11px}.logo small{display:none}.iconbtn{width:38px;height:38px}.langbtn button{padding:5px 8px;font-size:12px}.signin{padding:10px 12px;font-size:13px}}
@@ -208,7 +221,7 @@ header{box-shadow:0 10px 34px rgba(0,0,0,.38)}
       <div class="hsp"></div>
       <div class="langbtn"><button id="langBn" onclick="setLang('bn')">বাংলা</button><button id="langEn" onclick="setLang('en')">EN</button></div>
       <button class="iconbtn searchbtn" onclick="toggleSearch()" aria-label="Search">⌕</button>
-      <button class="iconbtn bellbtn" onclick="openAnn()" aria-label="Announcements">🔔<span class="bell-dot"></span></button>
+      <button class="iconbtn bellbtn" onclick="openAnn()" aria-label="Announcements"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="bell-dot"></span></button>
       <button class="signin" id="authBtn" onclick="openAuthOrAccount()">Login</button>
     </div>
     <div class="searchbar" id="searchBar"><div class="box"><span>⌕</span><input id="topSearch" placeholder="Search products…" oninput="syncSearch(this.value)"><button onclick="clearSearch()">×</button></div></div>
@@ -222,7 +235,7 @@ header{box-shadow:0 10px 34px rgba(0,0,0,.38)}
   <h3 id="dAccH">Account</h3>
   <div id="drawerAccount"></div>
   <button class="ditem" onclick="closeDrawer();openTrack()"><span>📦 <span data-i="track">Track Order</span></span><span>›</span></button>
-  <button class="ditem" onclick="closeDrawer();openAnn()"><span>🔔 <span data-i="ann">Announcements</span></span><span>›</span></button>
+  <button class="ditem" onclick="closeDrawer();openAnn()"><span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span data-i="ann">Announcements</span></span><span>›</span></button>
   <h3 id="dSupH">Support</h3>
   <div id="drawerSupport"></div>
   <button class="ditem" onclick="closeDrawer();openTerms()"><span>📄 <span data-i="terms">Terms &amp; Warranty</span></span><span>›</span></button>
@@ -264,8 +277,8 @@ header{box-shadow:0 10px 34px rgba(0,0,0,.38)}
     </div>
     <div><h4>Shop</h4><div id="footCats"></div></div>
     <div><h4>Account</h4>
-      <button class="flink" onclick="openAuthOrAccount()">👤 Login / Register</button>
-      <button class="flink" onclick="openMyOrders()">🧾 All Orders</button>
+      <button class="flink" onclick="openAuthOrAccount()"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-3.8 4-5.5 8-5.5s7.2 1.7 8 5.5"/></svg></span>Login / Register</button>
+      <button class="flink" onclick="openMyOrders()"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2.2L12 22l-3-2.2L6 22z"/><path d="M9 7h6M9 11h6"/></svg></span>All Orders</button>
       <button class="flink" onclick="openTrack()" data-i="track">Track Order</button>
       <button class="flink" onclick="openAnn()" data-i="ann">Announcements</button>
     </div>
@@ -703,6 +716,14 @@ async function doTrack(){
 }
 
 
+/* premium SVG icons (no plain emoji) */
+const IC_BELL = `<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>`;
+const IC_ORDERS = `<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2.2L12 22l-3-2.2L6 22z"/><path d="M9 7h6M9 11h6"/></svg></span>`;
+const IC_USER = `<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-3.8 4-5.5 8-5.5s7.2 1.7 8 5.5"/></svg></span>`;
+const IC_SPARK = `<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8L19 21.5l-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>`;
+const IC_USER_BIG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-3.8 4-5.5 8-5.5s7.2 1.7 8 5.5"/></svg>`;
+const IC_SPARK_BIG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8L19 21.5l-.8-2.2-2.2-.8 2.2-.8z"/></svg>`;
+
 /* ---- user account: register / login (name + mobile + password) ---- */
 let currentUser = null;
 try{ currentUser = JSON.parse(localStorage.getItem("pzb_user") || "null"); }catch(e){ currentUser = null; }
@@ -734,18 +755,18 @@ function renderAccount(){
   const bn = lang==="bn", btn = $("authBtn"), box = $("drawerAccount");
   if (!btn || !box) return;
   if (currentUser){
-    btn.textContent = "👤 " + String(currentUser.name||"").split(" ")[0];
+    btn.textContent = String(currentUser.name||"").split(" ")[0];
     box.innerHTML = `
       <div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px">
         <b>${esc(currentUser.name)}</b><br><span style="color:var(--mut);font-size:13px">📱 ${esc(localPhone(currentUser.phone))}</span>
       </div>
-      <button class="ditem" onclick="closeDrawer();openMyOrders()"><span>🧾 All Orders ${bn?"(আমার সব অর্ডার)":"(My Orders)"}</span><span>›</span></button>
+      <button class="ditem" onclick="closeDrawer();openMyOrders()"><span>${IC_ORDERS}All Orders ${bn?"(আমার সব অর্ডার)":"(My Orders)"}</span><span>›</span></button>
       <button class="ditem" onclick="closeDrawer();doLogout()"><span>🚪 ${bn?"লগআউট":"Logout"}</span><span>›</span></button>`;
   } else {
     btn.textContent = bn ? "লগইন" : "Login";
     box.innerHTML = `
-      <button class="ditem" onclick="closeDrawer();openAuth('login')"><span>👤 ${bn?"লগইন করুন":"Login"}</span><span>›</span></button>
-      <button class="ditem" onclick="closeDrawer();openAuth('register')"><span>✨ ${bn?"নতুন অ্যাকাউন্ট খুলুন":"Create Account"}</span><span>›</span></button>`;
+      <button class="ditem" onclick="closeDrawer();openAuth('login')"><span>${IC_USER}${bn?"লগইন করুন":"Login"}</span><span>›</span></button>
+      <button class="ditem" onclick="closeDrawer();openAuth('register')"><span>${IC_SPARK}${bn?"নতুন অ্যাকাউন্ট খুলুন":"Create Account"}</span><span>›</span></button>`;
   }
 }
 function openAuthOrAccount(){ if (currentUser) openMyOrders(); else openAuth("login"); }
@@ -754,7 +775,7 @@ function openAuth(mode){
   authMode = mode || "login";
   const bn = lang==="bn", reg = authMode==="register";
   openModal(`
-    <div style="text-align:center;margin-bottom:6px"><div style="font-size:40px">${reg?"✨":"👤"}</div>
+    <div style="text-align:center;margin-bottom:6px"><div class="authbadge">${reg?IC_SPARK_BIG:IC_USER_BIG}</div>
     <h2 style="font-size:21px">${reg ? (bn?"নতুন অ্যাকাউন্ট খুলুন":"Create Account") : (bn?"লগইন করুন":"Login")}</h2>
     <p style="color:var(--mut);font-size:13.5px;margin-top:5px">${bn?"একবার লগইন করলেই অর্ডারের সময় নাম ও WhatsApp নম্বর আর বারবার লিখতে হবে না।":"Login once — your name and WhatsApp number will fill in automatically at checkout."}</p></div>
     <div class="tabs" style="justify-content:center">
@@ -813,7 +834,7 @@ function doLogout(){
 async function openMyOrders(){
   const bn = lang==="bn";
   if (!currentUser){ openAuth("login"); return; }
-  openModal(`<h2 style="font-size:21px;margin-bottom:6px">🧾 All Orders</h2>
+  openModal(`<h2 style="font-size:21px;margin-bottom:6px">${IC_ORDERS}All Orders</h2>
     <p style="color:var(--mut);font-size:14px;margin-bottom:14px">${esc(currentUser.name)} • 📱 ${esc(localPhone(currentUser.phone))}</p>
     <div id="myOrdersBox"><p style="color:var(--mut)">${bn?"অর্ডার খোঁজা হচ্ছে…":"Loading your orders…"}</p></div>
     <button class="ghostbtn" onclick="doLogout();closeModal()">🚪 ${bn?"লগআউট":"Logout"}</button>`);
@@ -862,7 +883,7 @@ function openAnn(){
   const list = Array.isArray(settings.announcements) ? settings.announcements : [];
   const notice = bn ? settings.noticeBn : settings.noticeEn;
   const items = (notice?[{title:bn?"ঘোষণা":"Announcement",body:notice}]:[]).concat(list);
-  openModal(`<h2 style="font-size:21px;margin-bottom:14px">🔔 ${esc(t().ann)}</h2>` +
+  openModal(`<h2 style="font-size:21px;margin-bottom:14px">${IC_BELL}${esc(t().ann)}</h2>` +
     (items.length ? items.map(a=>`<div class="annitem"><b>${esc(a.title||"")}</b><p>${esc(a.body||"")}</p></div>`).join("")
                   : `<p style="color:var(--mut)">${bn?"এখন কোনো ঘোষণা নেই।":"No announcements right now."}</p>`));
 }
