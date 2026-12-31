@@ -126,6 +126,73 @@ footer a,footer button.flink{display:block;color:#d8d2ec;font-size:14.5px;margin
 .relgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
 .annitem{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
 .annitem p{color:var(--mut);font-size:14px;line-height:1.55;margin-top:4px}
+
+/* ===== premium look: glass login + floating sidebar + image hover (user UI refs) ===== */
+::selection{background:var(--a1);color:#fff}
+::-webkit-scrollbar{width:9px}::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--a1),var(--a2));border-radius:99px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(560px 380px at 12% -6%, color-mix(in srgb,var(--a1) 20%,transparent), transparent 65%),
+    radial-gradient(640px 420px at 92% 4%, color-mix(in srgb,var(--a2) 18%,transparent), transparent 65%),
+    radial-gradient(720px 520px at 50% 115%, color-mix(in srgb,var(--a1) 12%,transparent), transparent 65%),
+    var(--bg)}
+header{box-shadow:0 10px 34px rgba(0,0,0,.38)}
+@keyframes floatOrb{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.hero:after{content:"";position:absolute;right:6%;top:26px;width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle at 32% 30%,color-mix(in srgb,var(--a2) 55%,transparent),transparent 68%);
+  filter:blur(4px);animation:floatOrb 6s ease-in-out infinite;pointer-events:none}
+.chip{transition:transform .2s,background .2s,color .2s}
+.chip:hover{transform:translateY(-2px);color:var(--txt)}
+.signin,.buy,.bigbtn{box-shadow:0 10px 26px color-mix(in srgb,var(--a1) 34%,transparent)}
+.signin:hover{filter:brightness(1.1)}
+/* product card: image hover overlay + shine sweep */
+.card{position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;pointer-events:none;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.13),transparent);
+  transform:skewX(-18deg);transition:left .65s ease}
+.card:hover::after{left:130%}
+.thumbov{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:12px;
+  background:linear-gradient(180deg,transparent 42%,color-mix(in srgb,var(--a1) 42%,rgba(0,0,0,.55)));
+  opacity:0;transition:opacity .45s ease;pointer-events:none}
+.thumbov span{color:#fff;font-weight:700;font-size:13px;letter-spacing:.03em;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+  backdrop-filter:blur(8px);border-radius:999px;padding:7px 16px;
+  opacity:0;transform:translateY(16px);transition:all .45s cubic-bezier(.22,.9,.32,1)}
+.card:hover .thumbov{opacity:1}
+.card:hover .thumbov span{opacity:1;transform:translateY(0)}
+.card:hover .thumb img{transform:scale(1.12) rotate(-1.5deg)}
+.trust .t{transition:transform .25s,border-color .25s,box-shadow .25s;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--card2) 82%,transparent),color-mix(in srgb,var(--card) 82%,transparent));
+  backdrop-filter:blur(10px)}
+.trust .t:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--a1) 45%,transparent);
+  box-shadow:0 16px 34px color-mix(in srgb,var(--a1) 18%,transparent)}
+/* floating premium sidebar (drawer) */
+.drawer .shade{background:rgba(0,0,0,.55);backdrop-filter:blur(5px)}
+@keyframes drawerIn{from{transform:translateX(-46px);opacity:0}to{transform:translateX(0);opacity:1}}
+.drawer .panel{left:14px;top:14px;bottom:14px;width:min(318px,87vw);border-radius:22px;
+  background:linear-gradient(175deg,color-mix(in srgb,var(--a2) 20%,var(--bg2)),var(--bg2) 46%,color-mix(in srgb,var(--a1) 14%,var(--bg2)));
+  border:1px solid rgba(255,255,255,.13);border-top:1px solid rgba(255,255,255,.26);
+  box-shadow:0 30px 70px rgba(0,0,0,.62),inset 0 1px 2px rgba(255,255,255,.16)}
+.drawer.open .panel{animation:drawerIn .38s cubic-bezier(.22,.9,.32,1)}
+.drawer .ditem{transition:background .25s,transform .25s,padding-left .25s;border-radius:12px}
+.drawer .ditem:hover{background:linear-gradient(90deg,color-mix(in srgb,var(--a1) 26%,transparent),color-mix(in srgb,var(--a2) 20%,transparent));
+  transform:translateX(4px)}
+/* glass modal / login form */
+.modal .shade{background:rgba(0,0,0,.6);backdrop-filter:blur(7px)}
+@keyframes sheetIn{from{opacity:0;transform:translate(-50%,-46%) scale(.96)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.modal.open .sheet{animation:sheetIn .36s cubic-bezier(.22,.9,.32,1)}
+.sheet.glass{width:min(460px,94vw);
+  background:linear-gradient(160deg,color-mix(in srgb,var(--a1) 20%,transparent),color-mix(in srgb,var(--bg2) 58%,transparent) 52%,color-mix(in srgb,var(--a2) 20%,transparent));
+  backdrop-filter:blur(20px) saturate(155%);-webkit-backdrop-filter:blur(20px) saturate(155%);
+  border:1px solid rgba(255,255,255,.2);border-top:1px solid rgba(255,255,255,.42);border-left:1px solid rgba(255,255,255,.3);
+  box-shadow:0 30px 70px rgba(0,0,0,.68),inset 0 1px 2px rgba(255,255,255,.28);border-radius:24px}
+.sheet.glass .field input{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+  border-bottom:1.6px solid rgba(255,255,255,.42);border-radius:13px 13px 6px 6px;transition:border-color .25s,background .25s}
+.sheet.glass .field input:focus{border-bottom-color:var(--a1);background:rgba(255,255,255,.11);
+  box-shadow:0 8px 22px color-mix(in srgb,var(--a1) 22%,transparent)}
+.sheet.glass .field label{letter-spacing:.04em}
+@media(prefers-reduced-motion:reduce){.hero:after,.drawer.open .panel,.modal.open .sheet{animation:none}.card::after{display:none}}
 @media(prefers-reduced-motion:reduce){.card{animation:none}.card:hover,.card:hover .thumb img{transform:none}}
 @media(max-width:680px){.searchbtn,.bellbtn{display:none}.hbar{gap:7px}.logo{font-size:15px;gap:7px}.logo-mark{width:36px;height:36px;border-radius:11px}.logo small{display:none}.iconbtn{width:38px;height:38px}.langbtn button{padding:5px 8px;font-size:12px}.signin{padding:10px 12px;font-size:13px}}
 @media(max-width:430px){.bellbtn{display:none}.logo{font-size:14px}}
@@ -391,7 +458,7 @@ function cardHtml(p,i){
   const img = p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=letter>${esc((p.name||'?').trim()[0]||'?')}</span>'">`
                       : `<span class="letter">${esc((p.name||'?').trim()[0]||'?')}</span>`;
   return `<article class="card" style="animation-delay:${Math.min((i||0)*45,540)}ms">
-    <div class="thumb" onclick="openDetail('${esc(p.key)}')">${img}</div>
+    <div class="thumb" onclick="openDetail('${esc(p.key)}')">${img}<div class="thumbov"><span>${lang==="bn"?"👁 বিস্তারিত দেখুন":"👁 View Details"}</span></div></div>
     <div class="cat">${esc(categoryOf(p))}</div>
     <div class="pname" onclick="openDetail('${esc(p.key)}')">${esc(p.name)}</div>
     <div class="pdesc">${esc(descOf(p))}</div>
@@ -504,7 +571,7 @@ function openDetail(key, keepTab){
 }
 
 /* ---- modal helpers ---- */
-function openModal(html){ $("sheet").innerHTML = `<button class="x" onclick="closeModal()">×</button>` + html; $("modal").classList.add("open"); }
+function openModal(html, cls){ const s=$("sheet"); s.className = "sheet" + (cls ? " " + cls : ""); s.innerHTML = `<button class="x" onclick="closeModal()">×</button>` + html; $("modal").classList.add("open"); }
 function closeModal(){ $("modal").classList.remove("open"); }
 
 /* ---- checkout: bKash / Nagad, guest ---- */
@@ -699,7 +766,7 @@ function openAuth(mode){
     <div class="field"><label>${bn?"পাসওয়ার্ড":"Password"} *</label><input id="auPass" type="password" placeholder="${bn?"পাসওয়ার্ড দিন":"Enter password"}"></div>
     ${reg?`<div class="field"><label>${bn?"পাসওয়ার্ড আবার দিন":"Confirm Password"} *</label><input id="auPass2" type="password" placeholder="${bn?"আবার পাসওয়ার্ড দিন":"Repeat password"}"></div>`:""}
     <button class="bigbtn" id="authBtn2" onclick="${reg?"doRegister()":"doLogin()"}">${reg ? (bn?"অ্যাকাউন্ট খুলুন":"Create Account") : (bn?"লগইন করুন":"Login")}</button>
-    <p style="color:var(--mut);font-size:12.5px;text-align:center;margin-top:11px">${bn?"পাসওয়ার্ড ভুলে গেলে WhatsApp-এ যোগাযোগ করুন।":"Forgot password? Contact us on WhatsApp."}</p>`);
+    <p style="color:var(--mut);font-size:12.5px;text-align:center;margin-top:11px">${bn?"পাসওয়ার্ড ভুলে গেলে WhatsApp-এ যোগাযোগ করুন।":"Forgot password? Contact us on WhatsApp."}</p>`, "glass");
 }
 function authFail(m){ const e=$("authErr"); e.textContent=m; e.style.display="block"; }
 async function doRegister(){
