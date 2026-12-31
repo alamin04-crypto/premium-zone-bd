@@ -21,7 +21,8 @@ body{background:var(--bg);color:var(--txt);font-family:"Hind Siliguri","Plus Jak
 a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;border:none}input,select,textarea{font-family:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 header{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.hbar{display:flex;align-items:center;gap:10px;padding:12px 0}
+.hbar{display:flex;align-items:center;gap:10px;padding:12px 0;flex-wrap:nowrap}
+.hbar>*{flex:none}.hbar .logo{min-width:0}.hbar .logo>span:last-child{overflow:hidden;text-overflow:ellipsis}
 .iconbtn{width:42px;height:42px;border-radius:13px;background:var(--card);color:var(--txt);display:grid;place-items:center;font-size:19px;border:1px solid var(--line);flex:none;position:relative}
 .logo{display:flex;align-items:center;gap:10px;font-family:"Plus Jakarta Sans";font-weight:800;font-size:19px;letter-spacing:-.02em;white-space:nowrap}
 .logo-mark{width:40px;height:40px;border-radius:13px;background:var(--grad);display:grid;place-items:center;font-size:17px;box-shadow:0 8px 24px color-mix(in srgb,var(--a1) 40%,transparent)}
@@ -126,7 +127,7 @@ footer a,footer button.flink{display:block;color:#d8d2ec;font-size:14.5px;margin
 .annitem{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
 .annitem p{color:var(--mut);font-size:14px;line-height:1.55;margin-top:4px}
 @media(prefers-reduced-motion:reduce){.card{animation:none}.card:hover,.card:hover .thumb img{transform:none}}
-@media(max-width:680px){.searchbtn{display:none}.hbar{gap:7px}.logo{font-size:15px;gap:7px}.logo-mark{width:36px;height:36px;border-radius:11px}.logo small{display:none}.iconbtn{width:38px;height:38px}.langbtn button{padding:5px 8px;font-size:12px}.signin{padding:10px 12px;font-size:13px}}
+@media(max-width:680px){.searchbtn,.bellbtn{display:none}.hbar{gap:7px}.logo{font-size:15px;gap:7px}.logo-mark{width:36px;height:36px;border-radius:11px}.logo small{display:none}.iconbtn{width:38px;height:38px}.langbtn button{padding:5px 8px;font-size:12px}.signin{padding:10px 12px;font-size:13px}}
 @media(max-width:430px){.bellbtn{display:none}.logo{font-size:14px}}
 </style>
 </head>
@@ -154,6 +155,7 @@ footer a,footer button.flink{display:block;color:#d8d2ec;font-size:14.5px;margin
   <h3 id="dAccH">Account</h3>
   <div id="drawerAccount"></div>
   <button class="ditem" onclick="closeDrawer();openTrack()"><span>📦 <span data-i="track">Track Order</span></span><span>›</span></button>
+  <button class="ditem" onclick="closeDrawer();openAnn()"><span>🔔 <span data-i="ann">Announcements</span></span><span>›</span></button>
   <h3 id="dSupH">Support</h3>
   <div id="drawerSupport"></div>
   <button class="ditem" onclick="closeDrawer();openTerms()"><span>📄 <span data-i="terms">Terms &amp; Warranty</span></span><span>›</span></button>
