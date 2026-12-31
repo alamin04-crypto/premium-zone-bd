@@ -1,314 +1,176 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
-  <title>Terminal Admin Console — Premium Zone BD</title>
-
-  <!-- Google Fonts: Inter (UI) + JetBrains Mono (Data/Metrics) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-  <!-- Firebase Realtime Database SDK (Compatibility Version) -->
-  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
-
-  <style>
-    /* Dark Theme Variables */
-    :root[data-theme="dark"] {
-      --bg: #0b0f19;
-      --panel: #111827;
-      --panel2: #0f1522;
-      --line: #1f2937;
-      --text: #e5e7eb;
-      --muted: #94a3b8;
-      --cyan: #06b6d4;
-      --cyan-glow: rgba(6, 182, 212, 0.2);
-      --amber: #f59e0b;
-      --red: #ef4444;
-      --green: #10b981;
-    }
-
-    /* Light Theme Variables */
-    :root[data-theme="light"] {
-      --bg: #f8fafc;
-      --panel: #ffffff;
-      --panel2: #f1f5f9;
-      --line: #e2e8f0;
-      --text: #0f172a;
-      --muted: #64748b;
-      --cyan: #0284c7;
-      --cyan-glow: rgba(2, 132, 199, 0.15);
-      --amber: #d97706;
-      --red: #dc2626;
-      --green: #059669;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
-    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.5; -webkit-font-smoothing: antialiased; }
-    .mono, .num, code, td.mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
-    button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
-    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
-    [hidden] { display: none !important; }
-
-    /* PIN Gate Overlay */
-    .gate { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: radial-gradient(900px 500px at 50% -10%, rgba(6,182,212,.13), transparent), var(--bg); padding: 16px; }
-    .gate-box { width: min(380px, 100%); background: var(--panel); border: 1px solid var(--line); border-top: 2px solid var(--cyan); border-radius: 14px; padding: 32px 24px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
-    .gate-box h1 { font-size: 1.25rem; font-weight: 700; color: var(--text); }
-    .gate-box p { color: var(--muted); font-size: .88rem; margin: 6px 0 20px; }
-    .pin { width: 100%; padding: 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--cyan); font-family: 'JetBrains Mono', monospace; font-size: 1.6rem; letter-spacing: .6em; text-align: center; outline: none; }
-    .pin:focus { border-color: var(--cyan); box-shadow: 0 0 15px var(--cyan-glow); }
-    .pin.bad { border-color: var(--red); animation: shake .3s; }
-    @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-    .gate-err { min-height: 1.4em; margin-top: 10px; color: var(--red); font-size: .84rem; font-family: 'JetBrains Mono', monospace; }
-
-    /* Buttons */
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 15px; border-radius: 8px; font-weight: 600; font-size: .86rem; border: 1px solid transparent; transition: all .15s ease; }
-    .btn-cyan { background: var(--cyan); color: #fff; }
-    .btn-cyan:hover:not(:disabled) { filter: brightness(1.1); box-shadow: 0 0 15px var(--cyan-glow); }
-    .btn-ghost { border-color: var(--line); color: var(--text); background: var(--panel2); }
-    .btn-ghost:hover { border-color: var(--cyan); }
-    .btn-green { background: rgba(16,185,129,.12); color: var(--green); border-color: rgba(16,185,129,.4); }
-    .btn-green:hover { background: var(--green); color: #fff; }
-    .btn-amber { border-color: rgba(245,158,11,.4); color: var(--amber); background: rgba(245,158,11,.08); }
-    .btn-amber:hover { background: rgba(245,158,11,.2); }
-    .btn-red { border-color: rgba(239,68,68,.4); color: var(--red); background: rgba(239,68,68,.08); }
-    .btn-red:hover { background: var(--red); color: #fff; }
-
-    /* Top Bar */
-    .top-bar { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; border-bottom: 1px solid var(--line); background: var(--panel2); }
-    .brand { font-size: 1.15rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 10px; }
-    .container { max-width: 1300px; margin: 0 auto; padding: 28px 20px 80px; }
-
-    /* Metrics Grid */
-    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-bottom: 28px; }
-    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; position: relative; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
-    .card-label { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; font-weight: 600; }
-    .card-val { font-size: 1.85rem; font-weight: 800; margin-top: 6px; }
-
-    /* Section Cards & Form */
-    .section-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; color: var(--cyan); border-bottom: 1px solid var(--line); padding-bottom: 10px; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px; }
-    .input { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 11px 14px; color: var(--text); font-size: .9rem; outline: none; }
-    .input:focus { border-color: var(--cyan); }
-    textarea.input { min-height: 75px; resize: vertical; }
-
-    /* Tables */
-    .table-wrap { overflow-x: auto; margin-top: 10px; }
-    table { width: 100%; border-collapse: collapse; text-align: left; font-size: .88rem; }
-    th { background: var(--panel2); color: var(--muted); padding: 13px 14px; border-bottom: 1px solid var(--line); font-size: .76rem; text-transform: uppercase; font-weight: 600; }
-    td { padding: 13px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-    tr:hover td { background: var(--panel2); }
-
-    .badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: .75rem; font-weight: 700; }
-    .badge-green { background: rgba(16,185,129,.15); color: var(--green); border: 1px solid rgba(16,185,129,.3); }
-    .badge-red { background: rgba(239,68,68,.15); color: var(--red); border: 1px solid rgba(239,68,68,.3); }
-    .thumb { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; background: var(--bg); border: 1px solid var(--line); }
-
-    /* Edit Product Modal */
-    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 200; padding: 20px; }
-    .modal-overlay.active { display: flex; }
-    .modal-box { background: var(--panel); border: 1px solid var(--line); border-top: 2px solid var(--cyan); border-radius: 16px; width: 100%; max-width: 650px; max-height: 90vh; overflow-y: auto; padding: 24px; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
-    .modal-close { position: absolute; top: 18px; right: 18px; color: var(--muted); font-size: 1.3rem; }
-    .modal-close:hover { color: var(--text); }
-    .field-lbl { display: block; font-size: .8rem; color: var(--muted); margin: 10px 0 4px; font-weight: 600; text-transform: uppercase; }
-
-    /* Toast */
-    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(120px); background: var(--green); color: #fff; padding: 10px 24px; border-radius: 30px; font-weight: 700; z-index: 300; transition: all .3s ease; opacity: 0; }
-    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — Premium Zone BD</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0a14;--bg2:#14101f;--card:#1a1428;--card2:#211936;--line:rgba(255,255,255,.09);--txt:#f5f2ff;--mut:#a79fc0;--pink:#ec4899;--vio:#8b5cf6;--grad:linear-gradient(135deg,#ec4899,#8b5cf6);--green:#22c55e;--red:#ef4444;--amber:#f59e0b;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:"Hind Siliguri","Plus Jakarta Sans",sans-serif}
+button{font-family:inherit;cursor:pointer;border:none}input,select,textarea{font-family:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 60px}
+header{position:sticky;top:0;z-index:50;background:rgba(13,10,20,.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:12px;padding:13px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Plus Jakarta Sans";font-weight:800;font-size:18px}
+.logo-mark{width:40px;height:40px;border-radius:13px;background:var(--grad);display:grid;place-items:center}
+.hsp{flex:1}
+.btn{background:var(--grad);color:#fff;font-weight:700;border-radius:13px;padding:11px 18px;font-size:14.5px}
+.btn.ghost{background:var(--card);color:var(--txt);border:1px solid var(--line)}
+.btn.sm{padding:8px 13px;font-size:13px;border-radius:11px}
+.btn.danger{background:rgba(239,68,68,.16);color:#fca5a5}
+.btn.green{background:rgba(34,197,94,.18);color:#86efac}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.gate{min-height:82vh;display:grid;place-items:center;padding:20px}
+.gatecard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px;width:min(400px,94vw);text-align:center}
+.gatecard .logo-mark{width:58px;height:58px;border-radius:18px;font-size:22px;margin:0 auto 14px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0}
+@media(min-width:860px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:17px}
+.stat .l{color:var(--mut);font-size:12.5px;font-weight:600}.stat .v{font-family:"Plus Jakarta Sans";font-size:25px;font-weight:800;margin-top:5px}
+.stat .s{color:var(--mut);font-size:12.5px;margin-top:2px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 0 14px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;background:var(--card);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px}
+.tab.on{background:var(--grad);color:#fff;border-color:transparent}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:16px}
+.panel h2{font-size:18px;margin-bottom:4px}.panel .sub{color:var(--mut);font-size:13.5px;margin-bottom:16px;line-height:1.55}
+.grid2{display:grid;gap:13px}@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+.grid3{display:grid;gap:13px}@media(min-width:760px){.grid3{grid-template-columns:1fr 1fr 1fr}}
+.field label{display:block;font-size:13px;color:var(--mut);font-weight:600;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:13px;color:var(--txt);padding:12px 13px;font-size:15px;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--pink)}
+.ratecalc{background:linear-gradient(135deg,rgba(236,72,153,.14),rgba(139,92,246,.14));border:1px dashed rgba(236,72,153,.5);border-radius:16px;padding:16px;margin:14px 0;line-height:1.75;font-size:15px}
+.ratecalc b{color:#f9a8d4}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mut);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tblwrap{overflow-x:auto}
+.badge{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;background:rgba(34,197,94,.14);color:#86efac;white-space:nowrap}
+.badge.out{background:rgba(239,68,68,.14);color:#fca5a5}
+.badge.pend{background:rgba(245,158,11,.15);color:#fcd34d}
+.err{background:rgba(239,68,68,.13);color:#fca5a5;border-radius:13px;padding:11px 14px;font-size:13.5px;margin-bottom:12px;display:none;line-height:1.55}
+.ok{background:rgba(34,197,94,.13);color:#86efac;border-radius:13px;padding:11px 14px;font-size:13.5px;margin-bottom:12px;display:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#241b3d;border:1px solid var(--line);color:var(--txt);padding:13px 20px;border-radius:999px;font-weight:600;z-index:120;transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.modal{position:fixed;inset:0;z-index:90;display:none}.modal.open{display:block}
+.modal .shade{position:absolute;inset:0;background:rgba(0,0,0,.68)}
+.sheet{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(680px,94vw);max-height:92vh;overflow-y:auto;background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:22px}
+.sheet .x{float:right;width:38px;height:38px;border-radius:12px;background:var(--card);color:var(--txt);font-size:17px;border:1px solid var(--line)}
+.searchbox{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:13px;color:var(--txt);padding:12px 14px;font-size:15px;outline:none;margin-bottom:14px}
+.empty{text-align:center;color:var(--mut);padding:36px 0}
+.conn{font-size:12.5px;font-weight:700;border-radius:999px;padding:6px 12px;background:rgba(245,158,11,.15);color:#fcd34d;white-space:nowrap}
+.conn.live{background:rgba(34,197,94,.15);color:#86efac}
+</style>
 </head>
 <body>
+<header><div class="wrap" style="padding-bottom:0"><div class="hbar">
+  <div class="logo"><span class="logo-mark">PZ</span><span>Premium Zone BD <span style="color:var(--mut);font-size:13px">ADMIN</span></span></div>
+  <div class="hsp"></div>
+  <span class="conn" id="connBadge">Connecting…</span>
+  <button class="btn ghost sm" id="lockBtn" style="display:none" onclick="lockAdmin()">🔒 Lock</button>
+</div></div></header>
 
-  <!-- 1. Master PIN Security Gate -->
-  <div class="gate" id="pinGate">
-    <div class="gate-box">
-      <div style="font-size: 2rem; color: var(--cyan); margin-bottom: 10px;"><i class="fa-solid fa-terminal"></i></div>
-      <h1>Terminal Admin Console</h1>
-      <p>Enter Master PIN to authenticate access</p>
-      <input type="password" id="pinInput" class="pin" maxlength="4" placeholder="••••" autofocus>
-      <div class="gate-err" id="pinError"></div>
-      <button class="btn btn-cyan" style="width: 100%; margin-top: 14px;" onclick="validatePin()">Unlock Console</button>
+<div class="gate" id="gate">
+  <div class="gatecard">
+    <div class="logo-mark">PZ</div>
+    <h1 style="font-size:21px;margin-bottom:6px">Admin Panel</h1>
+    <p style="color:var(--mut);font-size:14px;margin-bottom:18px">PIN দিয়ে আনলক করুন</p>
+    <div class="err" id="pinErr">ভুল PIN — আবার চেষ্টা করুন।</div>
+    <div class="field"><input id="pinInput" type="password" inputmode="numeric" placeholder="PIN" style="text-align:center;font-size:19px;letter-spacing:.3em" onkeydown="if(event.key==='Enter')validatePin()"></div>
+    <button class="btn" style="width:100%;padding:14px;margin-top:13px" onclick="validatePin()">Unlock Console</button>
+    <p style="color:var(--mut);font-size:12px;margin-top:14px;line-height:1.55">এই Admin লিংক কারো সাথে শেয়ার করবেন না।</p>
+  </div>
+</div>
+
+<main class="wrap" id="dash" style="display:none">
+  <div class="stats">
+    <div class="stat"><div class="l">Pending Orders</div><div class="v" id="stPending">0</div><div class="s" id="stPendingVal"></div></div>
+    <div class="stat"><div class="l">Products / Stock</div><div class="v" id="stProducts">0</div><div class="s" id="stStock"></div></div>
+    <div class="stat"><div class="l">Completed Orders</div><div class="v" id="stOrders">0</div><div class="s">সর্বমোট সম্পন্ন</div></div>
+    <div class="stat"><div class="l">Total Sales</div><div class="v" id="stBdt">৳0</div><div class="s" id="stUsd">$0.00</div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" data-tab="orders" onclick="showTab('orders')">📦 Orders <span id="pendCount"></span></button>
+    <button class="tab" data-tab="products" onclick="showTab('products')">🛍️ Products</button>
+    <button class="tab" data-tab="add" onclick="showTab('add')">➕ Add Product</button>
+    <button class="tab" data-tab="settings" onclick="showTab('settings')">💵 Rate &amp; Payment</button>
+  </div>
+
+  <section id="tab-orders" class="panel">
+    <h2>Pending Orders</h2>
+    <p class="sub">bKash/Nagad পেমেন্ট যাচাই করে Confirm করুন। Confirm হলে অর্ডার Completed-এ যাবে ও Sales-এ যোগ হবে।</p>
+    <div class="err" id="ordErr"></div>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Order</th><th>Customer</th><th>Payment</th><th>Amount</th><th>Action</th></tr></thead>
+      <tbody id="ordersBody"></tbody>
+    </table></div>
+    <div class="empty" id="ordersEmpty" style="display:none">কোনো pending order নেই 🎉</div>
+  </section>
+
+  <section id="tab-products" class="panel" style="display:none">
+    <h2>Products</h2>
+    <p class="sub">দাম = Base $ × (1 + Markup%) — USD ও BDT দুটোই main site-এ অটো দেখায়।</p>
+    <input class="searchbox" id="prodSearch" placeholder="প্রোডাক্ট খুঁজুন…" oninput="renderProducts()">
+    <div class="tblwrap"><table>
+      <thead><tr><th>Product</th><th>Base $</th><th>Retail $ / ৳</th><th>Stock</th><th>Action</th></tr></thead>
+      <tbody id="productsBody"></tbody>
+    </table></div>
+    <div class="empty" id="productsEmpty" style="display:none">কোনো প্রোডাক্ট নেই। Add Product থেকে যোগ করুন, অথবা আগের ২৮টি প্রোডাক্ট ফিরিয়ে আনুন।<br><br>
+      <button class="btn" onclick="seedProducts()">আগের ২৮টি প্রোডাক্ট যোগ করুন</button></div>
+  </section>
+
+  <section id="tab-add" class="panel" style="display:none">
+    <h2>Add Product</h2>
+    <p class="sub">Base $ হলো আপনার কেনা/আসল দাম। Main site-এ Markup% যোগ হয়ে USD + BDT দাম দেখাবে।</p>
+    <div class="err" id="addErr"></div><div class="ok" id="addOk"></div>
+    <div class="grid2">
+      <div class="field"><label>Product Name *</label><input id="addName" placeholder="Canva Pro Team Edu Invite 3Y"></div>
+      <div class="field"><label>Category</label><input id="addCategory" placeholder="Canva / AI Tools / VPN…"></div>
+      <div class="field"><label>Base Price (USD $) *</label><input id="addBaseUsd" type="number" step="0.01" min="0" placeholder="2.00" oninput="previewAdd()"></div>
+      <div class="field"><label>Stock *</label><input id="addStock" type="number" min="0" placeholder="10"></div>
+      <div class="field"><label>Image URL</label><input id="addImage" placeholder="https://…"></div>
+      <div class="field"><label>Warranty (days)</label><input id="addWarranty" type="number" min="0" placeholder="30"></div>
+      <div class="field"><label>Description (বাংলা)</label><textarea id="addDescBn" rows="2"></textarea></div>
+      <div class="field"><label>Description (English)</label><textarea id="addDescEn" rows="2"></textarea></div>
+      <div class="field"><label>Highlight/Notice (বাংলা)</label><textarea id="addNoteBn" rows="2"></textarea></div>
+      <div class="field"><label>Highlight/Notice (English)</label><textarea id="addNoteEn" rows="2"></textarea></div>
     </div>
-  </div>
+    <div class="ratecalc" id="addPreview">Base $ দিলে retail দাম এখানে দেখাবে।</div>
+    <button class="btn" style="width:100%;padding:14px" onclick="handleAddProduct()">Save &amp; Publish Product</button>
+  </section>
 
-  <!-- 2. Main Dashboard Interface -->
-  <div id="mainDashboard" hidden>
-    <header class="top-bar">
-      <div class="brand">
-        <i class="fa-solid fa-server" style="color: var(--cyan);"></i>
-        <span>Premium Zone BD <span class="mono" style="font-size: .8rem; color: var(--muted);">[ADMIN_NODE_v4.5_FIREBASE]</span></span>
-      </div>
-      <div style="display: flex; gap: 10px; align-items: center;">
-        <button class="btn btn-ghost" id="adminThemeToggleBtn" title="Toggle Theme" style="padding: 8px 12px;">
-          <i class="fa-solid fa-sun" id="adminThemeIcon"></i>
-        </button>
-        <a href="index.html" class="btn btn-ghost" style="text-decoration: none;">
-          <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Store
-        </a>
-        <button class="btn btn-red" onclick="lockAdmin()">
-          <i class="fa-solid fa-lock"></i> Exit Console
-        </button>
-      </div>
-    </header>
-
-    <main class="container">
-      <!-- Top Metrics Row -->
-      <section class="metrics-grid">
-        <div class="card">
-          <div class="card-label">Total Revenue (BDT)</div>
-          <div class="card-val mono" style="color: var(--cyan);" id="statBdt">0 ৳</div>
-        </div>
-        <div class="card">
-          <div class="card-label">Total Revenue (USD)</div>
-          <div class="card-val mono" style="color: var(--green);" id="statUsd">$0.00</div>
-        </div>
-        <div class="card">
-          <div class="card-label">Confirmed Orders</div>
-          <div class="card-val mono" style="color: var(--amber);" id="statOrders">0</div>
-        </div>
-        <div class="card">
-          <div class="card-label">Active Catalog Items</div>
-          <div class="card-val mono" style="color: var(--text);" id="statServices">0</div>
-        </div>
-      </section>
-
-      <!-- Pending Orders Queue Section -->
-      <section class="card" style="margin-bottom: 28px; border-color: rgba(245, 158, 11, 0.3);">
-        <div class="section-title" style="color: var(--amber); border-color: rgba(245, 158, 11, 0.2);">
-          <i class="fa-solid fa-clock"></i>
-          <span>Live Pending Orders Queue (<span id="pendingCount">0</span>)</span>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Order ID</th>
-                <th>Product</th>
-                <th>Amount (USD / BDT)</th>
-                <th>bKash TrxID</th>
-                <th>Highlight Note</th>
-                <th>Time</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="pendingOrdersBody">
-              <!-- Pending Orders populated from Firebase -->
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- Add New Product Form -->
-      <section class="card" style="margin-bottom: 28px;">
-        <div class="section-title">
-          <i class="fa-solid fa-square-plus"></i>
-          <span>Add New Product to Store (Realtime)</span>
-        </div>
-        <div class="form-grid">
-          <input type="text" id="addName" class="input" placeholder="Product Title (e.g., ChatGPT Plus 1M)">
-          <input type="number" step="0.1" id="addBaseUsd" class="input mono" placeholder="Wholesale Base USD (e.g., 2.50)">
-          <input type="number" id="addStock" class="input mono" placeholder="Stock Count (e.g., 10)">
-          <input type="text" id="addImage" class="input" placeholder="Direct Image URL (https://...jpg/png)">
-        </div>
-        <div class="form-grid">
-          <textarea id="addDescBn" class="input" placeholder="বিস্তারিত বিবরণ (বাংলা)..."></textarea>
-          <textarea id="addDescEn" class="input" placeholder="Description (English)..."></textarea>
-        </div>
-        <div class="form-grid">
-          <textarea id="addNoteBn" class="input" placeholder="হাইলাইট সতর্কতা/নোট (বাংলা)..."></textarea>
-          <textarea id="addNoteEn" class="input" placeholder="Highlight Alert/Note (English)..."></textarea>
-        </div>
-        <button class="btn btn-cyan" onclick="handleAddProduct()">
-          <i class="fa-solid fa-save"></i> Save & Publish Product
-        </button>
-      </section>
-
-      <!-- Full Inventory Table -->
-      <section class="card">
-        <div class="section-title">
-          <i class="fa-solid fa-boxes-stacked"></i>
-          <span>Live Catalog Management</span>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Image</th>
-                <th>Product Name</th>
-                <th>Wholesale USD</th>
-                <th>Retail (+50% / 129৳)</th>
-                <th>Stock</th>
-                <th>Status</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="inventoryBody">
-              <!-- Populated dynamically via Firebase -->
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <!-- 3. Edit / Correction Product Modal -->
-  <div class="modal-overlay" id="editModal">
-    <div class="modal-box">
-      <button class="modal-close" onclick="closeEditModal()"><i class="fa-solid fa-xmark"></i></button>
-      <h3 style="font-size: 1.15rem; color: var(--text); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
-        <i class="fa-solid fa-pen-to-square" style="color: var(--cyan);"></i> Edit Product Details
-      </h3>
-
-      <input type="hidden" id="editFirebaseKey">
-      <input type="hidden" id="editId">
-
-      <label class="field-lbl">Product Title</label>
-      <input type="text" id="editName" class="input">
-
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-        <div>
-          <label class="field-lbl">Wholesale Base USD</label>
-          <input type="number" step="0.05" id="editBaseUsd" class="input mono">
-        </div>
-        <div>
-          <label class="field-lbl">Stock Quantity</label>
-          <input type="number" id="editStock" class="input mono">
-        </div>
-      </div>
-
-      <label class="field-lbl">Direct Image URL (.jpg / .png / .webp)</label>
-      <input type="text" id="editImage" class="input" placeholder="https://...">
-
-      <label class="field-lbl">Description (বাংলা)</label>
-      <textarea id="editDescBn" class="input"></textarea>
-
-      <label class="field-lbl">Description (English)</label>
-      <textarea id="editDescEn" class="input"></textarea>
-
-      <label class="field-lbl">Highlight Note (বাংলা)</label>
-      <textarea id="editHighlightBn" class="input"></textarea>
-
-      <label class="field-lbl">Highlight Note (English)</label>
-      <textarea id="editHighlightEn" class="input"></textarea>
-
-      <div style="display: flex; gap: 10px; margin-top: 18px;">
-        <button class="btn btn-cyan" style="flex: 1;" onclick="saveProductEdit()">
-          <i class="fa-solid fa-check"></i> Save Changes Live
-        </button>
-        <button class="btn btn-ghost" onclick="closeEditModal()">Cancel</button>
-      </div>
+  <section id="tab-settings" class="panel" style="display:none">
+    <h2>💵 Dollar Rate, Markup &amp; Payment</h2>
+    <p class="sub">এখানে <b>আসল ডলার রেট</b> বসান। Website-এ তার উপর <b>Markup%</b> (ডিফল্ট 40%) বেশি ধরে সব প্রোডাক্টের দাম USD + BDT পাশাপাশি অটো দেখাবে। Save করলেই main site লাইভ আপডেট হবে।</p>
+    <div class="err" id="setErr"></div><div class="ok" id="setOk"></div>
+    <div class="grid3">
+      <div class="field"><label>আসল ডলার রেট (1$ = কত ৳) *</label><input id="setRate" type="number" step="0.01" min="1" oninput="previewRate()"></div>
+      <div class="field"><label>Markup % (আসল রেটের উপর বেশি) *</label><input id="setMarkup" type="number" step="0.5" min="0" oninput="previewRate()"></div>
+      <div class="field"><label>Website রেট (অটো)</label><input id="setEffective" disabled></div>
     </div>
-  </div>
+    <div class="ratecalc" id="ratePreview"></div>
+    <div class="grid2">
+      <div class="field"><label>bKash Number (Personal)</label><input id="setBkash" inputmode="tel" placeholder="01XXXXXXXXX"></div>
+      <div class="field"><label>Nagad Number (Personal)</label><input id="setNagad" inputmode="tel" placeholder="01XXXXXXXXX"></div>
+      <div class="field"><label>WhatsApp Number (8801…)</label><input id="setWhatsapp" inputmode="tel" placeholder="8801XXXXXXXXX"></div>
+      <div class="field"><label>Telegram Username</label><input id="setTelegram" placeholder="username"></div>
+      <div class="field"><label>Notice Bar (বাংলা)</label><input id="setNoticeBn" placeholder="উপরে দেখানো নোটিশ"></div>
+      <div class="field"><label>Notice Bar (English)</label><input id="setNoticeEn" placeholder="Top notice text"></div>
+    </div>
+    <button class="btn" style="width:100%;padding:14px;margin-top:14px" id="saveSettingsBtn" onclick="saveSettings()">Save — Main Site-এ লাইভ আপডেট করুন</button>
+  </section>
+</main>
 
-  <div class="toast" id="toast">Order Confirmed! Revenue Updated. ✔</div>
-
-  <script>
-    // --- 1. FIREBASE CONFIGURATION ---
-    const firebaseConfig = {
+<div class="modal" id="modal"><div class="shade" onclick="closeModal()"></div><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+/* Premium Zone BD — admin panel. Same Firebase project as main site.
+   Nodes: products / pending_orders / completed_orders / analytics / store_settings */
+const FIREBASE_CONFIG = {
       apiKey: "AIzaSyBWVk3Ifw0Sg2lSR7Xmf1N2hV6GtwArJNw",
       authDomain: "premium-zone-bd.firebaseapp.com",
       databaseURL: "https://premium-zone-bd-default-rtdb.firebaseio.com",
@@ -318,75 +180,8 @@
       appId: "1:572445033374:web:ab683a7e9d57c70a1dcc8f",
       measurementId: "G-5RMSTHTQMS"
     };
-
-    firebase.initializeApp(firebaseConfig);
-    const db = firebase.database();
-
-    const MASTER_PIN = "2003";
-    const PROFIT = 0.50; // 50% Profit Markup
-    const USD_RATE = 129; // Dollar Conversion Rate
-
-    // Dark/Light Theme Handler
-    let currentAdminTheme = localStorage.getItem('pz_admin_theme') || 'dark';
-
-    function applyAdminTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem('pz_admin_theme', theme);
-      const icon = document.getElementById('adminThemeIcon');
-      if (theme === 'light') {
-        icon.classList.remove('fa-sun');
-        icon.classList.add('fa-moon');
-      } else {
-        icon.classList.remove('fa-moon');
-        icon.classList.add('fa-sun');
-      }
-    }
-    applyAdminTheme(currentAdminTheme);
-
-    document.getElementById('adminThemeToggleBtn').onclick = () => {
-      currentAdminTheme = currentAdminTheme === 'dark' ? 'light' : 'dark';
-      applyAdminTheme(currentAdminTheme);
-    };
-
-    // PIN Authentication
-    function validatePin() {
-      const pinField = document.getElementById('pinInput');
-      const errField = document.getElementById('pinError');
-
-      if (pinField.value === MASTER_PIN) {
-        document.getElementById('pinGate').setAttribute('hidden', 'true');
-        document.getElementById('mainDashboard').removeAttribute('hidden');
-        sessionStorage.setItem('pz_admin_session', 'authenticated');
-        initFirebaseListeners();
-      } else {
-        pinField.classList.add('bad');
-        errField.innerText = "ACCESS DENIED: Invalid Master PIN";
-        setTimeout(() => pinField.classList.remove('bad'), 400);
-      }
-    }
-
-    document.getElementById('pinInput').addEventListener('keypress', (e) => {
-      if (e.key === 'Enter') validatePin();
-    });
-
-    function lockAdmin() {
-      sessionStorage.removeItem('pz_admin_session');
-      location.reload();
-    }
-
-    if (sessionStorage.getItem('pz_admin_session') === 'authenticated') {
-      document.getElementById('pinGate').setAttribute('hidden', 'true');
-      document.getElementById('mainDashboard').removeAttribute('hidden');
-      window.addEventListener('DOMContentLoaded', initFirebaseListeners);
-    }
-
-    // Global in-memory cache synchronized with Firebase
-    let productsMap = {};
-    let pendingOrdersMap = {};
-    let analytics = { totalBdt: 0, totalUsd: 0, orderCount: 0 };
-
-    // --- 2. 28 DEFAULT PRODUCTS (AUTO-SEEDED IF DATABASE IS EMPTY) ---
-    const defaultServices = [
+const DEFAULT_SETTINGS = {"usdToBdt": 129.0, "markupPercent": 40, "bkash": "01872810600", "nagad": "", "whatsapp": "8801872810600", "telegram": "amin_support99", "noticeBn": "bKash / Nagad পেমেন্টে অর্ডার করুন — পেমেন্ট যাচাইয়ের পর ইনস্ট্যান্ট ডেলিভারি", "noticeEn": "Order with bKash / Nagad — instant delivery after payment verification", "announcements": []};
+const SEED_PRODUCTS = [
       { id: 1, name: "Lenny Products Offers (8 plans)", baseUsd: 2.00, stock: 8, image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500&q=80", desc_bn: "৮টি প্রিমিয়াম সার্ভিস বান্ডেল আনলকড লাইসেন্স অ্যাক্টিভেশন।", desc_en: "8 Premium service bundle unlocked license activation.", highlight_bn: "⚠️ সতর্কতা: ইনস্ট্যান্ট ডেলিভারি ও ফুল ভ্যালিডিটি সাপোর্ট প্রদান করা হবে।", highlight_en: "⚠️ Notice: Instant delivery with full warranty & validity support." },
       { id: 2, name: "Email Accounts (2 plans)", baseUsd: 0.20, stock: 3016, image: "https://images.unsplash.com/photo-1596526131083-e8c633c948d2?w=500&q=80", desc_bn: "ফুল ভেরিফাইড ওয়েবমেইল সাপোর্ট সহ ফ্রেশ বাল্ক মেইল অ্যাকাউন্ট।", desc_en: "Fully verified webmail supported fresh bulk mail accounts.", highlight_bn: "⚠️ সতর্কতা: ক্লিন আইপিতে তৈরি, কোনো নম্বর ভেরিফিকেশন লাগবে না।", highlight_en: "⚠️ Notice: Created on clean IPs. No mobile verification required." },
       { id: 3, name: "Linkedin All Offers (1 plans)", baseUsd: 3.50, stock: 50, image: "https://images.unsplash.com/photo-1611944212129-29977ae1398c?w=500&q=80", desc_bn: "লিঙ্কডইন বিজনেস ও প্রিমিয়াম প্ল্যান ইনমেইল সুবিধা সহ।", desc_en: "LinkedIn Business and Premium plan with full InMail credits.", highlight_bn: "⚠️ সতর্কতা: নিজস্ব প্রোফাইলে সরাসরি আপগ্রেড লিংক প্রদান করা হবে।", highlight_en: "⚠️ Notice: Direct official upgrade link provided for your personal profile." },
@@ -416,253 +211,272 @@
       { id: 27, name: "edX Org Premium 12M", baseUsd: 1.20, stock: 46, image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=500&q=80", desc_bn: "শীর্ষ বিশ্ববিদ্যালয়ের লার্নিং কোর্স মেটেরিয়াল এক্সেস।", desc_en: "Top-tier global university accredited learning access.", highlight_bn: "⚠️ সতর্কতা: ফুল ভ্যালিডিটি নিশ্চিত করা হবে।", highlight_en: "⚠️ Notice: Full term accreditation validity guaranteed." },
       { id: 28, name: "Canva Pro Team Edu Invite 3Y", baseUsd: 0.60, stock: 5, image: "https://images.unsplash.com/photo-1626785774625-ddcddc3445e9?w=500&q=80", desc_bn: "৩ বছরের নিজস্ব পারসোনাল ক্যানভা আইডি আপগ্রেড লিংক।", desc_en: "3 Years personal Canva ID direct upgrade link.", highlight_bn: "⚠️ সতর্কতা: সব প্রিমিয়াম ফন্ট, ভিডিও ও গ্রাফিক্স আনলকড।", highlight_en: "⚠️ Notice: All premium design elements, fonts & exports unlocked." }
     ];
+const MASTER_PIN = "2003";
 
-    // --- 3. FIREBASE REALTIME LISTENERS ---
-    function initFirebaseListeners() {
-      // 1. Products Listener
-      db.ref('products').on('value', (snapshot) => {
-        const data = snapshot.val();
-        if (data) {
-          productsMap = data;
-          renderInventoryTable();
-        } else {
-          // If first time, seed Firebase with the 28 products
-          defaultServices.forEach(p => {
-            db.ref('products').push(p);
-          });
-        }
-      });
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(m){ const el=$("toast"); el.textContent=m; el.classList.add("show"); clearTimeout(el._h); el._h=setTimeout(()=>el.classList.remove("show"),2800); }
 
-      // 2. Pending Orders Listener
-      db.ref('pending_orders').on('value', (snapshot) => {
-        pendingOrdersMap = snapshot.val() || {};
-        renderPendingOrders();
-      });
+let db=null, settings=Object.assign({},DEFAULT_SETTINGS);
+let productsMap={}, pendingMap={}, analytics={totalBdt:0,totalUsd:0,orderCount:0};
 
-      // 3. Analytics Listener
-      db.ref('analytics').on('value', (snapshot) => {
-        analytics = snapshot.val() || { totalBdt: 0, totalUsd: 0, orderCount: 0 };
-        renderStats();
-      });
+function markup(){ const m=parseFloat(settings.markupPercent); return isFinite(m)?m:40; }
+function rate(){ const r=parseFloat(settings.usdToBdt); return isFinite(r)&&r>0?r:129; }
+function priceOf(p){ const base=parseFloat(p.baseUsd)||0; const usd=base*(1+markup()/100); return {base,usd,bdt:Math.round(usd*rate())}; }
+const fmtUsd=v=>"$"+Number(v).toFixed(2);
+const fmtBdt=v=>"৳"+Number(v||0).toLocaleString("en-IN");
+
+/* ---- PIN gate (screen gate only — keep this link private) ---- */
+function validatePin(){
+  if ($("pinInput").value === MASTER_PIN){
+    sessionStorage.setItem("pzb_admin","1");
+    $("gate").style.display="none"; $("dash").style.display="block"; $("lockBtn").style.display="block";
+    initFirebase();
+  } else {
+    $("pinErr").style.display="block"; $("pinInput").value="";
+  }
+}
+function lockAdmin(){ sessionStorage.removeItem("pzb_admin"); location.reload(); }
+if (sessionStorage.getItem("pzb_admin")==="1"){
+  $("gate").style.display="none"; $("dash").style.display="block"; $("lockBtn").style.display="block";
+  window.addEventListener("DOMContentLoaded", initFirebase);
+}
+
+/* ---- Firebase ---- */
+function loadScript(src){ return new Promise((res,rej)=>{ const s=document.createElement("script"); s.src=src; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); }
+async function loadFirebase(){
+  for (const b of ["https://www.gstatic.com/firebasejs/10.12.2/","https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/"]){
+    try{ await loadScript(b+"firebase-app-compat.min.js"); await loadScript(b+"firebase-database-compat.min.js"); if(window.firebase) return true; }catch(e){}
+  }
+  return false;
+}
+let fbStarted=false;
+async function initFirebase(){
+  if (fbStarted) return; fbStarted=true;
+  if (!(await loadFirebase())){ setConn("⚠ Firebase লোড হয়নি — ইন্টারনেট চেক করুন",false); return; }
+  try{
+    const app = firebase.initializeApp(FIREBASE_CONFIG);
+    db = app.database();
+    db.ref(".info/connected").on("value", s=> setConn(s.val() ? "● Live Connected" : "○ Offline", !!s.val()));
+    db.ref("store_settings").on("value", snap=>{
+      const v=snap.val(); if(v) settings=Object.assign({},DEFAULT_SETTINGS,v);
+      fillSettings(); renderProducts(); previewAdd();
+    });
+    db.ref("products").on("value", snap=>{ productsMap=snap.val()||{}; renderProducts(); renderStats(); });
+    db.ref("pending_orders").on("value", snap=>{ pendingMap=snap.val()||{}; renderOrders(); renderStats(); });
+    db.ref("analytics").on("value", snap=>{ analytics=snap.val()||{totalBdt:0,totalUsd:0,orderCount:0}; renderStats(); });
+  }catch(e){ setConn("⚠ Firebase connect হয়নি",false); }
+}
+function setConn(txt,live){ const b=$("connBadge"); b.textContent=txt; b.classList.toggle("live",live); }
+function permHint(e){
+  return (e && /permission/i.test(e.message||""))
+    ? "Firebase Rules-এ write permission নেই। Firebase Console → Realtime Database → Rules-এ products/pending_orders/completed_orders/analytics/store_settings নোডে write চালু করুন।"
+    : "সেভ হয়নি — ইন্টারনেট/সংযোগ চেক করে আবার চেষ্টা করুন।";
+}
+
+/* ---- tabs / stats ---- */
+function showTab(name){
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===name));
+  ["orders","products","add","settings"].forEach(n=>$("tab-"+n).style.display = n===name?"block":"none");
+}
+function renderStats(){
+  const pend=Object.values(pendingMap), prods=Object.values(productsMap);
+  $("stPending").textContent=pend.length;
+  $("pendCount").textContent=pend.length?`(${pend.length})`:"";
+  $("stPendingVal").textContent=pend.length?("মোট "+fmtBdt(pend.reduce((s,o)=>s+(parseFloat(o.bdt)||0),0))):"";
+  $("stProducts").textContent=prods.length;
+  $("stStock").textContent="স্টক "+prods.reduce((s,p)=>s+(parseInt(p.stock)||0),0)+" • শেষ "+prods.filter(p=>!(p.stock>0)).length+"টি";
+  $("stOrders").textContent=analytics.orderCount||0;
+  $("stBdt").textContent=fmtBdt(analytics.totalBdt||0);
+  $("stUsd").textContent=fmtUsd(analytics.totalUsd||0);
+}
+
+/* ---- orders ---- */
+function renderOrders(){
+  const rows=Object.entries(pendingMap).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
+  $("ordersEmpty").style.display=rows.length?"none":"block";
+  $("ordersBody").innerHTML=rows.map(([key,o])=>`<tr>
+    <td><b>${esc(o.orderId||key.slice(-6))}</b><br><span style="color:var(--mut);font-size:12px">${esc(o.timestamp||"")}</span><br>${esc(o.productName||"")}</td>
+    <td>${esc(o.customerName||"—")}<br><span style="color:var(--mut)">${esc(o.customerPhone||"")}</span>${o.customerEmail?`<br><span style="color:var(--mut);font-size:12px">${esc(o.customerEmail)}</span>`:""}</td>
+    <td><span class="badge pend">${esc(o.paymentMethod||"bKash")}</span><br><span style="font-size:12.5px">Sender: ${esc(o.senderNumber||"—")}<br>TrxID: <b>${esc(o.trxId||"—")}</b></span></td>
+    <td><b>$${esc(o.usd||"")}</b><br><b style="color:#f9a8d4">${fmtBdt(o.bdt)}</b></td>
+    <td style="white-space:nowrap">
+      <button class="btn sm green" onclick="confirmOrder('${esc(key)}')">✓ Confirm</button>
+      <button class="btn sm danger" onclick="rejectOrder('${esc(key)}')">Reject</button>
+    </td></tr>`).join("");
+}
+async function confirmOrder(key){
+  const o=pendingMap[key]; if(!o||!db) return;
+  try{
+    const done=Object.assign({},o,{status:"Completed",completedAt:Date.now()});
+    await db.ref("completed_orders").push(done);
+    await db.ref("analytics").set({
+      orderCount:(analytics.orderCount||0)+1,
+      totalBdt:(analytics.totalBdt||0)+(parseFloat(o.bdt)||0),
+      totalUsd:(analytics.totalUsd||0)+(parseFloat(o.usd)||0)
+    });
+    // stock -1 (not below 0)
+    if (o.productKey && productsMap[o.productKey]){
+      const cur=parseInt(productsMap[o.productKey].stock)||0;
+      if (cur>0) await db.ref("products/"+o.productKey+"/stock").set(cur-1);
     }
+    await db.ref("pending_orders/"+key).remove();
+    toast("Order confirm হয়েছে ✓");
+  }catch(e){ showErr("ordErr",permHint(e)); }
+}
+async function rejectOrder(key){
+  if(!confirm("এই order reject করবেন?")) return;
+  try{ await db.ref("pending_orders/"+key).remove(); toast("Order reject হয়েছে"); }
+  catch(e){ showErr("ordErr",permHint(e)); }
+}
 
-    function renderStats() {
-      document.getElementById('statBdt').innerText = `${analytics.totalBdt} ৳`;
-      document.getElementById('statUsd').innerText = `$${Number(analytics.totalUsd).toFixed(2)}`;
-      document.getElementById('statOrders').innerText = analytics.orderCount;
-      document.getElementById('statServices').innerText = Object.keys(productsMap).length;
-    }
+/* ---- products ---- */
+function renderProducts(){
+  const q=($("prodSearch").value||"").toLowerCase();
+  const rows=Object.entries(productsMap)
+    .filter(([,p])=>p&&p.name&&(!q||p.name.toLowerCase().includes(q)))
+    .sort((a,b)=>String(a[1].name).localeCompare(String(b[1].name)));
+  $("productsEmpty").style.display=Object.keys(productsMap).length?"none":"block";
+  $("productsBody").innerHTML=rows.map(([key,p])=>{ const pr=priceOf(p); return `<tr>
+    <td><b>${esc(p.name)}</b>${p.category?`<br><span style="color:var(--mut);font-size:12px">${esc(p.category)}</span>`:""}</td>
+    <td>$${pr.base.toFixed(2)}</td>
+    <td><b>${fmtUsd(pr.usd)}</b><br><b style="color:#f9a8d4">${fmtBdt(pr.bdt)}</b></td>
+    <td><span class="badge ${p.stock>0?'':'out'}">${p.stock>0?esc(p.stock)+" in stock":"Out"}</span></td>
+    <td style="white-space:nowrap">
+      <button class="btn sm ghost" onclick="openEdit('${esc(key)}')">Edit</button>
+      <button class="btn sm ghost" onclick="toggleStock('${esc(key)}')">${p.stock>0?"Stock 0":"Restock +10"}</button>
+      <button class="btn sm danger" onclick="deleteProduct('${esc(key)}')">Delete</button>
+    </td></tr>`; }).join("");
+}
+function readProductForm(prefix){
+  const v=id=>$(prefix+id).value.trim();
+  return {
+    name:v("Name"), category:v("Category"),
+    baseUsd:parseFloat(v("BaseUsd"))||0, stock:parseInt(v("Stock"))||0,
+    image:v("Image"), warrantyDays:parseInt(v("Warranty"))||0,
+    desc_bn:v("DescBn"), desc_en:v("DescEn"),
+    highlight_bn:v("NoteBn"), highlight_en:v("NoteEn"), instant:true
+  };
+}
+function previewAdd(){
+  const base=parseFloat($("addBaseUsd").value)||0;
+  if(!base){ $("addPreview").textContent="Base $ দিলে retail দাম এখানে দেখাবে।"; return; }
+  const pr=priceOf({baseUsd:base});
+  $("addPreview").innerHTML=`Base <b>$${base.toFixed(2)}</b> + ${markup()}% = Retail <b>${fmtUsd(pr.usd)}</b> &nbsp;•&nbsp; BDT <b>${fmtBdt(pr.bdt)}</b> <span style="color:var(--mut)">(1$ = ${rate()}৳)</span>`;
+}
+async function handleAddProduct(){
+  hideMsg("addErr"); hideMsg("addOk");
+  const p=readProductForm("add");
+  if(!p.name||!(p.baseUsd>0)) return showErr("addErr","Product name ও Base $ (0-এর বেশি) দিন।");
+  if(!db) return showErr("addErr","Firebase connected নয় — একটু অপেক্ষা করে আবার চেষ্টা করুন।");
+  try{
+    p.id=Date.now();
+    await db.ref("products").push(p);
+    showOk("addOk","Product publish হয়েছে ✓ Main site-এ এখনই দেখাবে।");
+    ["addName","addCategory","addBaseUsd","addStock","addImage","addWarranty","addDescBn","addDescEn","addNoteBn","addNoteEn"].forEach(id=>$(id).value="");
+    previewAdd();
+  }catch(e){ showErr("addErr",permHint(e)); }
+}
+let editKey=null;
+function openEdit(key){
+  const p=productsMap[key]; if(!p) return; editKey=key;
+  const f=(id,label,val,type)=>`<div class="field"><label>${label}</label><input id="edit${id}" type="${type||"text"}" value="${esc(val??"")}"></div>`;
+  const ta=(id,label,val)=>`<div class="field"><label>${label}</label><textarea id="edit${id}" rows="2">${esc(val??"")}</textarea></div>`;
+  openModal(`<h2 style="font-size:19px;margin-bottom:14px">Edit Product</h2>
+    <div class="err" id="editErr"></div>
+    <div class="grid2">
+      ${f("Name","Product Name *",p.name)}${f("Category","Category",p.category||"")}
+      ${f("BaseUsd","Base Price (USD $) *",p.baseUsd,"number")}${f("Stock","Stock",p.stock,"number")}
+      ${f("Image","Image URL",p.image||"")}${f("Warranty","Warranty (days)",p.warrantyDays||"","number")}
+      ${ta("DescBn","Description (বাংলা)",p.desc_bn)}${ta("DescEn","Description (English)",p.desc_en)}
+      ${ta("NoteBn","Highlight (বাংলা)",p.highlight_bn)}${ta("NoteEn","Highlight (English)",p.highlight_en)}
+    </div>
+    <button class="btn" style="width:100%;padding:14px;margin-top:14px" onclick="saveEdit()">Save Changes Live</button>
+    <button class="btn ghost" style="width:100%;padding:12px;margin-top:9px" onclick="closeModal()">Cancel</button>`);
+}
+async function saveEdit(){
+  const p=readProductForm("edit");
+  if(!p.name||!(p.baseUsd>0)) return showErr("editErr","Product name ও Base $ (0-এর বেশি) দিন।");
+  try{
+    const old=productsMap[editKey]||{};
+    await db.ref("products/"+editKey).set(Object.assign({},old,p));
+    closeModal(); toast("Product update হয়েছে ✓");
+  }catch(e){ showErr("editErr",permHint(e)); }
+}
+async function toggleStock(key){
+  const p=productsMap[key]; if(!p||!db) return;
+  try{ await db.ref("products/"+key+"/stock").set(p.stock>0?0:10); }catch(e){ toast(permHint(e)); }
+}
+async function deleteProduct(key){
+  const p=productsMap[key];
+  if(!confirm(`"${p?p.name:""}" delete করবেন?`)) return;
+  try{ await db.ref("products/"+key).remove(); toast("Product delete হয়েছে"); }
+  catch(e){ toast(permHint(e)); }
+}
+async function seedProducts(){
+  if(!db) return toast("Firebase connected নয়");
+  if(!confirm("আগের ২৮টি প্রোডাক্ট database-এ যোগ করবেন?")) return;
+  try{
+    for(const p of SEED_PRODUCTS) await db.ref("products").push(p);
+    toast("২৮টি প্রোডাক্ট যোগ হয়েছে ✓");
+  }catch(e){ toast(permHint(e)); }
+}
 
-    function renderPendingOrders() {
-      const tbody = document.getElementById('pendingOrdersBody');
-      tbody.innerHTML = '';
-      const keys = Object.keys(pendingOrdersMap);
-      document.getElementById('pendingCount').innerText = keys.length;
+/* ---- settings: rate + markup + payment ---- */
+function fillSettings(){
+  // prefill from saved data; never blank out live numbers on first save
+  $("setRate").value=settings.usdToBdt??129;
+  $("setMarkup").value=settings.markupPercent??40;
+  $("setBkash").value=settings.bkash||"";
+  $("setNagad").value=settings.nagad||"";
+  $("setWhatsapp").value=settings.whatsapp||"";
+  $("setTelegram").value=settings.telegram||"";
+  $("setNoticeBn").value=settings.noticeBn||"";
+  $("setNoticeEn").value=settings.noticeEn||"";
+  previewRate();
+}
+function previewRate(){
+  const r=parseFloat($("setRate").value)||0, m=parseFloat($("setMarkup").value)||0;
+  const eff=r*(1+m/100);
+  $("setEffective").value=eff?("1$ = "+eff.toFixed(2)+"৳"):"";
+  const ex=base=>{ const usd=base*(1+m/100); return `${fmtUsd(usd)} / ${fmtBdt(Math.round(usd*r))}`; };
+  $("ratePreview").innerHTML=r
+    ? `আসল রেট <b>1$ = ${r}৳</b> &nbsp;+&nbsp; Markup <b>${m}%</b> &nbsp;=&nbsp; Website রেট <b>1$ = ${eff.toFixed(2)}৳</b><br>
+       উদাহরণ: Base $1 → <b>${ex(1)}</b> &nbsp;•&nbsp; Base $2 → <b>${ex(2)}</b> &nbsp;•&nbsp; Base $5 → <b>${ex(5)}</b>`
+    : "আসল ডলার রেট বসান।";
+}
+async function saveSettings(){
+  hideMsg("setErr"); hideMsg("setOk");
+  const r=parseFloat($("setRate").value), m=parseFloat($("setMarkup").value);
+  if(!(r>0)) return showErr("setErr","আসল ডলার রেট সঠিকভাবে বসান (যেমন 122)।");
+  if(!(m>=0)) return showErr("setErr","Markup % বসান (ডিফল্ট 40)।");
+  if(!db) return showErr("setErr","Firebase connected নয় — একটু অপেক্ষা করে আবার চেষ্টা করুন।");
+  const next=Object.assign({},settings,{
+    usdToBdt:r, markupPercent:m,
+    bkash:$("setBkash").value.trim(), nagad:$("setNagad").value.trim(),
+    whatsapp:$("setWhatsapp").value.trim(), telegram:$("setTelegram").value.trim().replace(/^@/,""),
+    noticeBn:$("setNoticeBn").value.trim(), noticeEn:$("setNoticeEn").value.trim(),
+    updatedAt:Date.now()
+  });
+  const btn=$("saveSettingsBtn"); btn.disabled=true; btn.textContent="Save হচ্ছে…";
+  try{
+    await db.ref("store_settings").set(next);
+    const back=(await db.ref("store_settings").once("value")).val()||{};
+    if (parseFloat(back.usdToBdt)!==r || parseFloat(back.markupPercent)!==m) throw new Error("readback mismatch");
+    settings=Object.assign({},DEFAULT_SETTINGS,back);
+    showOk("setOk",`Save হয়েছে ✓ Main site-এ এখন 1$ = ${(r*(1+m/100)).toFixed(2)}৳ রেটে (আসল ${r}৳ + ${m}%) সব দাম USD + BDT অটো দেখাবে।`);
+    renderProducts();
+  }catch(e){ showErr("setErr",permHint(e)); }
+  btn.disabled=false; btn.textContent="Save — Main Site-এ লাইভ আপডেট করুন";
+}
 
-      if (keys.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--muted); padding: 20px;">No pending orders in the queue.</td></tr>`;
-        return;
-      }
-
-      keys.forEach((key) => {
-        const ord = pendingOrdersMap[key];
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td class="mono" style="color: var(--cyan); font-weight: 700;">${ord.orderId}</td>
-          <td style="font-weight: 600;">${ord.productName}</td>
-          <td class="mono" style="color: var(--green);">$${Number(ord.usd).toFixed(2)} / ${ord.bdt} ৳</td>
-          <td class="mono" style="font-weight: 700; letter-spacing: 0.5px;">${ord.trxId}</td>
-          <td style="font-size: .8rem; color: var(--muted);">${ord.highlight || 'None'}</td>
-          <td class="mono" style="font-size: .78rem; color: var(--muted);">${ord.timestamp}</td>
-          <td>
-            <button class="btn btn-green" style="padding: 5px 10px; font-size: .78rem;" onclick="confirmOrder('${key}')">
-              <i class="fa-solid fa-check"></i> Confirm
-            </button>
-            <button class="btn btn-red" style="padding: 5px 10px; font-size: .78rem; margin-left: 4px;" onclick="rejectOrder('${key}')">
-              <i class="fa-solid fa-xmark"></i> Reject
-            </button>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    // Confirm Order: Updates Revenue and Removes from Queue in Firebase
-    function confirmOrder(key) {
-      const order = pendingOrdersMap[key];
-      if (!order) return;
-
-      const newAnalytics = {
-        orderCount: (analytics.orderCount || 0) + 1,
-        totalBdt: (analytics.totalBdt || 0) + parseInt(order.bdt),
-        totalUsd: (analytics.totalUsd || 0) + parseFloat(order.usd)
-      };
-
-      // Atomic update to Firebase
-      db.ref('analytics').set(newAnalytics);
-      db.ref(`pending_orders/${key}`).remove();
-
-      showToast("Order Confirmed! Sales & Revenue Updated Live. ✔");
-    }
-
-    function rejectOrder(key) {
-      if (confirm("Are you sure you want to reject this order request?")) {
-        db.ref(`pending_orders/${key}`).remove();
-      }
-    }
-
-    function renderInventoryTable() {
-      const tbody = document.getElementById('inventoryBody');
-      tbody.innerHTML = '';
-      const keys = Object.keys(productsMap);
-
-      if (keys.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--muted); padding: 24px;">No products found in database.</td></tr>`;
-        return;
-      }
-
-      keys.forEach((key) => {
-        const p = productsMap[key];
-        const retailUsd = (p.baseUsd * (1 + PROFIT)).toFixed(2);
-        const retailBdt = Math.round(retailUsd * USD_RATE);
-        const inStock = p.stock > 0;
-
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td><img src="${p.image}" class="thumb" onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500&q=80'"></td>
-          <td style="font-weight: 600;">${p.name}</td>
-          <td class="mono">$${Number(p.baseUsd).toFixed(2)}</td>
-          <td class="mono" style="color: var(--cyan); font-weight: 700;">$${retailUsd} / ${retailBdt} ৳</td>
-          <td class="mono" style="font-weight: 700;">${p.stock}</td>
-          <td>
-            <span class="badge ${inStock ? 'badge-green' : 'badge-red'}">
-              ${inStock ? 'In Stock' : 'Out of Stock'}
-            </span>
-          </td>
-          <td>
-            <button class="btn btn-ghost" style="padding: 6px 10px; font-size: .78rem;" onclick="openEditModal('${key}')">
-              <i class="fa-solid fa-pen"></i> Edit
-            </button>
-            <button class="btn ${inStock ? 'btn-amber' : 'btn-ghost'}" style="padding: 6px 10px; font-size: .78rem; margin-left: 3px;" onclick="toggleStock('${key}')">
-              ${inStock ? 'Stock 0' : 'Restock (+10)'}
-            </button>
-            <button class="btn btn-red" style="padding: 6px 10px; font-size: .78rem; margin-left: 3px;" onclick="deleteProduct('${key}')">
-              <i class="fa-solid fa-trash"></i>
-            </button>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    // Modal Handlers
-    function openEditModal(key) {
-      const prod = productsMap[key];
-      if (!prod) return;
-
-      document.getElementById('editFirebaseKey').value = key;
-      document.getElementById('editId').value = prod.id;
-      document.getElementById('editName').value = prod.name;
-      document.getElementById('editBaseUsd').value = prod.baseUsd;
-      document.getElementById('editStock').value = prod.stock;
-      document.getElementById('editImage').value = prod.image;
-      document.getElementById('editDescBn').value = prod.desc_bn || prod.desc || '';
-      document.getElementById('editDescEn').value = prod.desc_en || prod.desc || '';
-      document.getElementById('editHighlightBn').value = prod.highlight_bn || prod.highlight || '';
-      document.getElementById('editHighlightEn').value = prod.highlight_en || prod.highlight || '';
-
-      document.getElementById('editModal').classList.add('active');
-    }
-
-    function closeEditModal() {
-      document.getElementById('editModal').classList.remove('active');
-    }
-
-    function saveProductEdit() {
-      const key = document.getElementById('editFirebaseKey').value;
-      if (!key) return;
-
-      const updatedData = {
-        id: parseInt(document.getElementById('editId').value),
-        name: document.getElementById('editName').value.trim(),
-        baseUsd: parseFloat(document.getElementById('editBaseUsd').value) || 0,
-        stock: parseInt(document.getElementById('editStock').value) || 0,
-        image: document.getElementById('editImage').value.trim(),
-        desc_bn: document.getElementById('editDescBn').value.trim(),
-        desc_en: document.getElementById('editDescEn').value.trim(),
-        highlight_bn: document.getElementById('editHighlightBn').value.trim(),
-        highlight_en: document.getElementById('editHighlightEn').value.trim()
-      };
-
-      // Realtime update to Firebase
-      db.ref(`products/${key}`).update(updatedData);
-
-      closeEditModal();
-      showToast("Product changes saved live across all devices! ✔");
-    }
-
-    function toggleStock(key) {
-      const prod = productsMap[key];
-      if (prod) {
-        const newStock = prod.stock > 0 ? 0 : 10;
-        db.ref(`products/${key}`).update({ stock: newStock });
-      }
-    }
-
-    function deleteProduct(key) {
-      if (confirm("Are you sure you want to permanently delete this product?")) {
-        db.ref(`products/${key}`).remove();
-      }
-    }
-
-    // Add Product directly to Firebase
-    function handleAddProduct() {
-      const name = document.getElementById('addName').value.trim();
-      const baseUsd = parseFloat(document.getElementById('addBaseUsd').value);
-      const stock = parseInt(document.getElementById('addStock').value) || 10;
-      const image = document.getElementById('addImage').value.trim() || 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500&q=80';
-      const desc_bn = document.getElementById('addDescBn').value.trim() || 'উচ্চমানের ভেরিফাইড ডিজিটাল সার্ভিস।';
-      const desc_en = document.getElementById('addDescEn').value.trim() || 'High quality verified digital service.';
-      const highlight_bn = document.getElementById('addNoteBn').value.trim() || '⚠️ সতর্কতা: ইনস্ট্যান্ট ডেলিভারি প্রদান করা হবে।';
-      const highlight_en = document.getElementById('addNoteEn').value.trim() || '⚠️ Notice: Instant delivery supported.';
-
-      if (!name || isNaN(baseUsd)) {
-        alert("Please enter a valid product name and wholesale USD price.");
-        return;
-      }
-
-      const newProduct = {
-        id: Date.now(),
-        name,
-        baseUsd,
-        stock,
-        image,
-        desc_bn,
-        desc_en,
-        highlight_bn,
-        highlight_en
-      };
-
-      db.ref('products').push(newProduct);
-
-      document.getElementById('addName').value = '';
-      document.getElementById('addBaseUsd').value = '';
-      document.getElementById('addStock').value = '';
-      document.getElementById('addImage').value = '';
-      document.getElementById('addDescBn').value = '';
-      document.getElementById('addDescEn').value = '';
-      document.getElementById('addNoteBn').value = '';
-      document.getElementById('addNoteEn').value = '';
-
-      showToast("New Product Published Live across Store! ✔");
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.innerText = msg;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2200);
-    }
-  </script>
+/* ---- helpers ---- */
+function showErr(id,m){ const el=$(id); el.textContent=m; el.style.display="block"; }
+function showOk(id,m){ const el=$(id); el.textContent=m; el.style.display="block"; }
+function hideMsg(id){ $(id).style.display="none"; }
+function openModal(html){ $("sheet").innerHTML=`<button class="x" onclick="closeModal()">×</button>`+html; $("modal").classList.add("open"); }
+function closeModal(){ $("modal").classList.remove("open"); }
+fillSettings();
+</script>
 </body>
 </html>
