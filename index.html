@@ -207,6 +207,11 @@ h2 .ic svg{width:22px;height:22px}
 .authbadge::after{content:"";position:absolute;inset:-9px;border-radius:31px;
   border:1.5px solid color-mix(in srgb,var(--a1) 45%,transparent);opacity:.7}
 .authbadge svg{width:38px;height:38px;display:block;margin:auto;flex:none}
+.wlist{margin:10px 0 4px;padding-left:2px;list-style:none}
+.wlist li{color:var(--mut);line-height:1.65;margin-bottom:8px;padding-left:24px;position:relative;font-size:14.5px}
+.wlist li::before{content:"✓";position:absolute;left:0;color:var(--a1);font-weight:900}
+.wlist li.no::before{content:"✕";color:#f87171}
+.whead{font-weight:800;margin:16px 0 2px;font-size:15px}
 .sheet::-webkit-scrollbar{width:5px}.sheet::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--a1) 55%,transparent)}
 @media(prefers-reduced-motion:reduce){.hero:after,.drawer.open .panel,.modal.open .sheet{animation:none}.card::after{display:none}}
 @media(prefers-reduced-motion:reduce){.card{animation:none}.card:hover,.card:hover .thumb img{transform:none}}
@@ -547,6 +552,47 @@ function openDrawer(){ $("drawer").classList.add("open"); }
 function closeDrawer(){ $("drawer").classList.remove("open"); }
 function goHome(e){ if(e) e.preventDefault(); $("detailView").style.display="none"; $("homeView").style.display="block"; currentKey=null; }
 
+/* ---- warranty terms (all products) ---- */
+function warrantyHtml(bn, p){
+  const period = p && p.warrantyDays
+    ? (bn?`এই প্রোডাক্টে <b>${p.warrantyDays} দিনের</b> ওয়ারেন্টি সাপোর্ট আছে।`:`This product includes <b>${p.warrantyDays} days</b> of warranty support.`)
+    : (bn?"ওয়ারেন্টির মেয়াদ প্রোডাক্টের বিবরণে উল্লেখিত সময় অনুযায়ী।":"The warranty period is as stated in the product description.");
+  if (bn) return `<p style="color:var(--mut);line-height:1.7">${period} ওয়ারেন্টি ডেলিভারির দিন থেকে শুরু হয়। কিছু প্রোডাক্টে ওয়ারেন্টি প্ল্যানের মেয়াদের চেয়ে কম, আবার কোনোটিতে ওয়ারেন্টি নেই (NW) — কেনার আগে বিবরণ দেখে নিন।</p>
+  <div class="whead">🛡️ ওয়ারেন্টিতে যা পাবেন</div>
+  <ul class="wlist">
+    <li>ওয়ারেন্টির মধ্যে অ্যাকাউন্ট/কী কাজ না করলে, বন্ধ হয়ে গেলে বা বিবরণের সাথে না মিললে প্রথমে ঠিক করে দেওয়া হবে অথবা <b>রিপ্লেসমেন্ট</b> দেওয়া হবে।</li>
+    <li>রিপ্লেসমেন্ট দেওয়া সম্ভব না হলে বাকি অব্যবহৃত দিনের টাকা <b>প্রো-রাটা রিফান্ড</b> করা হবে (দৈনিক রেট = দাম ÷ প্ল্যানের মোট দিন; ৫% সার্ভিস ফি কাটা হবে)।</li>
+    <li>রিপ্লেসমেন্ট পেলে তাতে মূল ওয়ারেন্টির বাকি মেয়াদই প্রযোজ্য হবে।</li>
+    <li>সমস্যা হলে অর্ডার আইডিসহ WhatsApp/Telegram-এ যোগাযোগ করুন। ডেলিভারির পর দ্রুত চেক করে ওয়ারেন্টির মধ্যেই সমস্যা জানান।</li>
+  </ul>
+  <div class="whead">🚫 যেসব ক্ষেত্রে ওয়ারেন্টি/রিফান্ড প্রযোজ্য নয়</div>
+  <ul class="wlist">
+    <li class="no">নিষেধ থাকা সত্ত্বেও অ্যাকাউন্টের পাসওয়ার্ড/ইমেইল পরিবর্তন করলে।</li>
+    <li class="no">অ্যাকাউন্ট অন্যের সাথে শেয়ার বা রিসেল করলে।</li>
+    <li class="no">মূল প্রোভাইডারের নিয়ম ভাঙলে (অপব্যবহার, স্প্যাম, অবৈধ কাজ) বা বিবরণে নিষেধ করা উপায়ে ব্যবহার করলে।</li>
+    <li class="no">নিজের ভুলে অ্যাকাউন্ট নষ্ট হলে, অথবা ডেলিভারির পর মন বদলে গেলে (change of mind)।</li>
+    <li class="no">ওয়ারেন্টির মেয়াদ শেষ হয়ে গেলে।</li>
+  </ul>
+  <p style="color:var(--mut);line-height:1.7;font-size:13.5px">প্রোভাইডারের পক্ষ থেকে নিয়ম/সার্ভিস পরিবর্তন, ডাউনটাইম বা ডেটা হারানোর জন্য আমরা দায়ী নই। সর্বোচ্চ দায় ক্রয়মূল্য পর্যন্ত সীমিত।</p>`;
+  return `<p style="color:var(--mut);line-height:1.7">${period} Warranty starts on the delivery date. Some products carry a warranty shorter than the plan term, and some have no warranty (NW) — please check the description before buying.</p>
+  <div class="whead">🛡️ What the warranty covers</div>
+  <ul class="wlist">
+    <li>If the account/key stops working, is revoked, or does not match the description within the warranty period, we will first fix it or provide a <b>replacement</b>.</li>
+    <li>If a replacement is not possible, the unused portion is <b>refunded pro-rata</b> (daily rate = price ÷ total plan days; a 5% service fee applies).</li>
+    <li>A replacement carries the remaining warranty period of the original order.</li>
+    <li>To claim, contact us on WhatsApp/Telegram with your Order ID. Please check the delivered item promptly and report issues within the warranty window.</li>
+  </ul>
+  <div class="whead">🚫 Warranty / refund does not apply if</div>
+  <ul class="wlist">
+    <li class="no">You change the account password/email where that is prohibited.</li>
+    <li class="no">You share or resell the account.</li>
+    <li class="no">You break the provider's rules (abuse, spam, illegal use) or use it in a way the listing forbids.</li>
+    <li class="no">The account is damaged by your own actions, or you simply change your mind after delivery.</li>
+    <li class="no">The warranty period has expired.</li>
+  </ul>
+  <p style="color:var(--mut);line-height:1.7;font-size:13.5px">We are not liable for provider-side changes, downtime, or data loss. Maximum liability is limited to the purchase price.</p>`;
+}
+
 /* ---- product detail ---- */
 let currentKey = null, detailTab = "overview";
 function openDetail(key, keepTab){
@@ -561,11 +607,7 @@ function openDetail(key, keepTab){
   else if (detailTab==="delivery") tabBody = `<p style="color:var(--mut);line-height:1.7">${bn
     ? "bKash/Nagad পেমেন্টের TrxID দিয়ে অর্ডার করুন। পেমেন্ট যাচাই হলে আপনার WhatsApp/Email-এ অ্যাকাউন্ট বা অ্যাক্টিভেশন তথ্য পাঠানো হবে। অর্ডার আইডি দিয়ে যেকোনো সময় স্ট্যাটাস ট্র্যাক করতে পারবেন।"
     : "Order with your bKash/Nagad TrxID. After payment verification, the account/activation details are sent to your WhatsApp/Email. Track the status anytime with your Order ID."}</p>`;
-  else tabBody = `<p style="color:var(--mut);line-height:1.7">${bn
-    ? (p.warrantyDays ? `এই প্রোডাক্টে ${p.warrantyDays} দিনের ওয়ারেন্টি সাপোর্ট আছে। সমস্যা হলে ওয়ারেন্টির মধ্যে রিপ্লেসমেন্ট দেওয়া হবে (শর্ত প্রযোজ্য)।`
-                      : "ওয়ারেন্টির মেয়াদ প্রোডাক্টের বিবরণ অনুযায়ী। সমস্যা হলে WhatsApp/Telegram-এ অর্ডার আইডিসহ যোগাযোগ করুন।")
-    : (p.warrantyDays ? `This product includes ${p.warrantyDays} days of warranty support. Replacement within warranty if an issue occurs (terms apply).`
-                      : "Warranty period as stated in the product description. Contact us on WhatsApp/Telegram with your Order ID if an issue occurs.")}</p>`;
+  else tabBody = warrantyHtml(bn, p);
   const rel = products.filter(x=>x.key!==key && categoryOf(x)===categoryOf(p)).slice(0,4);
   $("detailView").innerHTML = `
     <button class="ghostbtn" style="width:auto;padding:10px 18px;margin:0 0 16px" onclick="goHome()">← ${bn?"সব প্রোডাক্ট":"All Products"}</button>
@@ -905,8 +947,8 @@ function openTerms(){
   const body = {
     terms: bn ? "অর্ডারের আগে প্রোডাক্টের বিবরণ ভালো করে পড়ুন। পেমেন্ট যাচাইয়ের পর ডেলিভারি দেওয়া হয়। ভুল নম্বরে পেমেন্ট বা ভুল TrxID-এর দায়িত্ব ক্রেতার। অ্যাকাউন্টের তথ্য অন্যের সাথে শেয়ার করবেন না।"
               : "Read the product description before ordering. Delivery is made after payment verification. Payment to a wrong number or a wrong TrxID is the buyer's responsibility. Do not share account details with others.",
-    warranty: bn ? "ওয়ারেন্টি শুধু প্রোডাক্টের বিবরণে উল্লেখিত মেয়াদ পর্যন্ত প্রযোজ্য। ওয়ারেন্টির মধ্যে সমস্যা হলে রিপ্লেসমেন্ট দেওয়া হবে; রিপ্লেসমেন্টে বাকি মেয়াদই প্রযোজ্য হবে। ডেলিভারির পর নিজের ভুলে অ্যাকাউন্ট নষ্ট হলে ওয়ারেন্টি প্রযোজ্য নয়।"
-                 : "Warranty applies only for the period stated in the product description. Issues within warranty get a replacement carrying the remaining period. Damage caused by the buyer after delivery is not covered.",
+    warranty: bn ? "ওয়ারেন্টি ডেলিভারির দিন থেকে শুরু হয় এবং শুধু প্রোডাক্টের বিবরণে উল্লেখিত মেয়াদ পর্যন্ত প্রযোজ্য। কিছু প্রোডাক্টে ওয়ারেন্টি প্ল্যানের চেয়ে কম, কোনোটিতে নেই (NW)।\n\n🛡️ যা পাবেন:\n• ওয়ারেন্টির মধ্যে অ্যাকাউন্ট/কী কাজ না করলে বা বন্ধ হলে প্রথমে ঠিক করে দেওয়া হবে অথবা রিপ্লেসমেন্ট দেওয়া হবে।\n• রিপ্লেসমেন্ট সম্ভব না হলে বাকি অব্যবহৃত দিনের প্রো-রাটা রিফান্ড (দৈনিক রেট = দাম ÷ মোট দিন; ৫% সার্ভিস ফি কাটা হবে)।\n• রিপ্লেসমেন্টে মূল ওয়ারেন্টির বাকি মেয়াদই প্রযোজ্য।\n• দাবি করতে অর্ডার আইডিসহ WhatsApp/Telegram-এ যোগাযোগ করুন; ডেলিভারির পর দ্রুত চেক করুন।\n\n🚫 যা প্রযোজ্য নয়:\n• নিষেধ থাকা সত্ত্বেও পাসওয়ার্ড/ইমেইল বদলালে, অ্যাকাউন্ট শেয়ার/রিসেল করলে।\n• প্রোভাইডারের নিয়ম ভাঙলে (অপব্যবহার, স্প্যাম, অবৈধ কাজ)।\n• নিজের ভুলে নষ্ট হলে, মন বদলে গেলে, বা ওয়ারেন্টির মেয়াদ শেষ হলে।\n\nপ্রোভাইডারের পরিবর্তন/ডাউনটাইম/ডেটা হারানোর দায় আমাদের নয়; সর্বোচ্চ দায় ক্রয়মূল্য পর্যন্ত।"
+                 : "Warranty starts on delivery and applies only for the period stated in the product description. Some products have a shorter warranty than the plan, some none (NW).\n\n🛡️ Covered:\n• If the account/key stops working or is revoked within warranty, we first fix it or provide a replacement.\n• If replacement is not possible, unused days are refunded pro-rata (daily rate = price ÷ total days; 5% service fee applies).\n• A replacement carries the remaining warranty period.\n• Claim via WhatsApp/Telegram with your Order ID; check the item promptly after delivery.\n\n🚫 Not covered:\n• Changing password/email where prohibited, sharing or reselling the account.\n• Breaking provider rules (abuse, spam, illegal use).\n• Buyer-caused damage, change of mind, or after the warranty expires.\n\nWe are not liable for provider changes/downtime/data loss; maximum liability is the purchase price.",
     faq: bn ? "কীভাবে অর্ডার করব? — প্রোডাক্টে Buy Now চাপুন, bKash/Nagad-এ পেমেন্ট করে TrxID দিন।\nডেলিভারি কতক্ষণে? — পেমেন্ট যাচাইয়ের পর যত দ্রুত সম্ভব।\nস্ট্যাটাস কীভাবে দেখব? — Track Order-এ অর্ডার আইডি ও নম্বর দিন।"
             : "How to order? — Tap Buy Now, pay via bKash/Nagad and enter the TrxID.\nDelivery time? — As fast as possible after payment verification.\nTrack status? — Use Track Order with your Order ID and number."
   }[termsTab];
