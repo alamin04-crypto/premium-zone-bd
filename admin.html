@@ -107,6 +107,7 @@ td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
     <button class="tab on" data-tab="orders" onclick="showTab('orders')">📦 Orders <span id="pendCount"></span></button>
     <button class="tab" data-tab="products" onclick="showTab('products')">🛍️ Products</button>
     <button class="tab" data-tab="add" onclick="showTab('add')">➕ Add Product</button>
+    <button class="tab" data-tab="users" onclick="showTab('users')">👥 Users <span id="userCount"></span></button>
     <button class="tab" data-tab="settings" onclick="showTab('settings')">💵 Rate &amp; Payment</button>
   </div>
 
@@ -151,6 +152,17 @@ td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
     </div>
     <div class="ratecalc" id="addPreview">Base $ দিলে retail দাম এখানে দেখাবে।</div>
     <button class="btn" style="width:100%;padding:14px" onclick="handleAddProduct()">Save &amp; Publish Product</button>
+  </section>
+
+  <section id="tab-users" class="panel" style="display:none">
+    <h2>👥 Registered Users</h2>
+    <p class="sub">Main site থেকে যারা Register করেছে তাদের list। Password নিরাপত্তার জন্য hash করে রাখা হয়, তাই আসল password দেখা যায় না — কিন্তু এখান থেকে <b>Reset Password</b> করে নতুন password বসিয়ে user-কে জানিয়ে দিতে পারবেন।</p>
+    <input class="searchbox" id="userSearch" placeholder="নাম বা মোবাইল নম্বর খুঁজুন…" oninput="renderUsers()">
+    <div class="tblwrap"><table>
+      <thead><tr><th>User</th><th>Mobile / WhatsApp</th><th>Registered</th><th>Action</th></tr></thead>
+      <tbody id="usersBody"></tbody>
+    </table></div>
+    <div class="empty" id="usersEmpty" style="display:none">এখনো কোনো user Register করেনি।</div>
   </section>
 
   <section id="tab-settings" class="panel" style="display:none">
@@ -239,7 +251,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 function toast(m){ const el=$("toast"); el.textContent=m; el.classList.add("show"); clearTimeout(el._h); el._h=setTimeout(()=>el.classList.remove("show"),2800); }
 
 let db=null, settings=Object.assign({},DEFAULT_SETTINGS);
-let productsMap={}, pendingMap={}, analytics={totalBdt:0,totalUsd:0,orderCount:0};
+let productsMap={}, pendingMap={}, usersMap={}, analytics={totalBdt:0,totalUsd:0,orderCount:0};
 
 function markup(){ const m=parseFloat(settings.markupPercent); return isFinite(m)?m:40; }
 function rate(){ const r=parseFloat(settings.usdToBdt); return isFinite(r)&&r>0?r:130; }
@@ -285,6 +297,7 @@ async function initFirebase(){
     });
     db.ref("products").on("value", snap=>{ productsMap=snap.val()||{}; renderProducts(); renderStats(); });
     db.ref("pending_orders").on("value", snap=>{ pendingMap=snap.val()||{}; renderOrders(); renderStats(); });
+    db.ref("users").on("value", snap=>{ usersMap=snap.val()||{}; renderUsers(); });
     db.ref("analytics").on("value", snap=>{ analytics=snap.val()||{totalBdt:0,totalUsd:0,orderCount:0}; renderStats(); });
   }catch(e){ setConn("⚠ Firebase connect হয়নি",false); }
 }
@@ -298,7 +311,7 @@ function permHint(e){
 /* ---- tabs / stats ---- */
 function showTab(name){
   document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===name));
-  ["orders","products","add","settings"].forEach(n=>$("tab-"+n).style.display = n===name?"block":"none");
+  ["orders","products","add","users","settings"].forEach(n=>$("tab-"+n).style.display = n===name?"block":"none");
 }
 function renderStats(){
   const pend=Object.values(pendingMap), prods=Object.values(productsMap);
@@ -349,6 +362,53 @@ async function rejectOrder(key){
   if(!confirm("এই order reject করবেন?")) return;
   try{ await db.ref("pending_orders/"+key).remove(); toast("Order reject হয়েছে"); }
   catch(e){ showErr("ordErr",permHint(e)); }
+}
+
+/* ---- registered users ---- */
+function localPhone(p){ const d=String(p||"").replace(/\D/g,""); return d.startsWith("880")?"0"+d.slice(3):d; }
+async function hashPass(phone, pass){
+  const text="pzb:"+phone+":"+pass;
+  if (window.crypto && crypto.subtle){
+    const buf=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
+  }
+  let h=0; for(let i=0;i<text.length;i++){ h=((h<<5)-h+text.charCodeAt(i))|0; }
+  return "h"+(h>>>0).toString(16);
+}
+function renderUsers(){
+  const rows=Object.entries(usersMap).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
+  $("userCount").textContent=rows.length?`(${rows.length})`:"";
+  const q=($("userSearch").value||"").toLowerCase();
+  const shown=rows.filter(([k,u])=>!q||String(u.name||"").toLowerCase().includes(q)||String(u.phone||k).includes(q)||localPhone(u.phone||k).includes(q));
+  $("usersEmpty").style.display=rows.length?"none":"block";
+  $("usersBody").innerHTML=shown.map(([key,u])=>{
+    const phone=u.phone||key;
+    const when=u.createdAt?new Date(u.createdAt).toLocaleString("en-GB",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"—";
+    return `<tr>
+    <td><b>${esc(u.name||"—")}</b>${u.passResetAt?'<br><span style="color:var(--mut);font-size:12px">Password reset করা হয়েছে</span>':""}</td>
+    <td>${esc(localPhone(phone))}<br><a href="https://wa.me/${esc(phone)}" target="_blank" rel="noopener" style="color:#4ade80;font-size:12.5px">WhatsApp ↗</a></td>
+    <td>${esc(when)}</td>
+    <td style="white-space:nowrap">
+      <button class="btn sm" onclick="resetUserPass('${esc(key)}')">🔑 Reset Password</button>
+      <button class="btn sm danger" onclick="deleteUser('${esc(key)}')">Delete</button>
+    </td></tr>`;
+  }).join("");
+}
+async function resetUserPass(key){
+  const u=usersMap[key]; if(!u||!db) return;
+  const np=prompt((u.name||"User")+" ("+localPhone(u.phone||key)+")-এর জন্য নতুন password লিখুন (কমপক্ষে ৬ অক্ষর):");
+  if(np===null) return;
+  if(np.trim().length<6){ toast("Password কমপক্ষে ৬ অক্ষর হতে হবে"); return; }
+  try{
+    await db.ref("users/"+key).update({passHash:await hashPass(u.phone||key, np.trim()), passResetAt:Date.now()});
+    toast("Password reset হয়েছে ✓ User-কে নতুন password জানিয়ে দিন");
+  }catch(e){ toast(permHint(e)); }
+}
+async function deleteUser(key){
+  const u=usersMap[key]; if(!u||!db) return;
+  if(!confirm((u.name||"এই user")+"-এর account delete করবেন? তিনি আর login করতে পারবেন না।")) return;
+  try{ await db.ref("users/"+key).remove(); toast("User delete হয়েছে"); }
+  catch(e){ toast(permHint(e)); }
 }
 
 /* ---- products ---- */
