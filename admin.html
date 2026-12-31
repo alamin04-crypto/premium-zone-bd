@@ -8,12 +8,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0a14;--bg2:#14101f;--card:#1a1428;--card2:#211936;--line:rgba(255,255,255,.09);--txt:#f5f2ff;--mut:#a79fc0;--pink:#ec4899;--vio:#8b5cf6;--grad:linear-gradient(135deg,#ec4899,#8b5cf6);--green:#22c55e;--red:#ef4444;--amber:#f59e0b;--r:18px}
+:root{--bg:#0d0a14;--bg2:#14101f;--card:#1a1428;--card2:#211936;--line:rgba(255,255,255,.09);--txt:#f5f2ff;--mut:#a79fc0;--a1:#ec4899;--a2:#8b5cf6;--pink:var(--a1);--vio:var(--a2);--grad:linear-gradient(135deg,var(--a1),var(--a2));--green:#22c55e;--red:#ef4444;--amber:#f59e0b;--r:18px}
+html[data-theme="blue-cyan"]{--bg:#06121d;--bg2:#0a1a29;--card:#0d2136;--card2:#122c47;--mut:#9db8cc;--a1:#0ea5e9;--a2:#22d3ee}
+html[data-theme="emerald-lime"]{--bg:#06130c;--bg2:#0a1f14;--card:#0e2a1b;--card2:#133824;--mut:#9fc7ae;--a1:#10b981;--a2:#84cc16}
+html[data-theme="orange-red"]{--bg:#160b06;--bg2:#211008;--card:#2b160c;--card2:#3a1e10;--mut:#cdb09d;--a1:#f97316;--a2:#ef4444}
+html[data-theme="purple-gold"]{--bg:#120e1e;--bg2:#1a1430;--card:#221a3f;--card2:#2d2254;--mut:#b3a6d6;--a1:#a855f7;--a2:#f59e0b}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:11px;margin:6px 0 4px}
+.themebtn{background:var(--bg2);border:2px solid var(--line);border-radius:16px;padding:12px;color:var(--txt);text-align:left;transition:transform .2s,border-color .2s}
+.themebtn:hover{transform:translateY(-2px)}
+.themebtn.on{border-color:var(--a1);box-shadow:0 10px 26px color-mix(in srgb,var(--a1) 25%,transparent)}
+.themebtn .sw{height:38px;border-radius:11px;margin-bottom:9px}
+.themebtn b{font-size:13.5px;display:block}.themebtn span{font-size:11.5px;color:var(--mut)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--txt);font-family:"Hind Siliguri","Plus Jakarta Sans",sans-serif}
 button{font-family:inherit;cursor:pointer;border:none}input,select,textarea{font-family:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px 60px}
-header{position:sticky;top:0;z-index:50;background:rgba(13,10,20,.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .hbar{display:flex;align-items:center;gap:12px;padding:13px 0}
 .logo{display:flex;align-items:center;gap:10px;font-family:"Plus Jakarta Sans";font-weight:800;font-size:18px}
 .logo-mark{width:40px;height:40px;border-radius:13px;background:var(--grad);display:grid;place-items:center}
@@ -42,8 +52,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(13,10,20,.93);backdrop-f
 .field label{display:block;font-size:13px;color:var(--mut);font-weight:600;margin-bottom:6px}
 .field input,.field select,.field textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:13px;color:var(--txt);padding:12px 13px;font-size:15px;outline:none}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--pink)}
-.ratecalc{background:linear-gradient(135deg,rgba(236,72,153,.14),rgba(139,92,246,.14));border:1px dashed rgba(236,72,153,.5);border-radius:16px;padding:16px;margin:14px 0;line-height:1.75;font-size:15px}
-.ratecalc b{color:#f9a8d4}
+.ratecalc{background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 15%,transparent),color-mix(in srgb,var(--a2) 15%,transparent));border:1px dashed color-mix(in srgb,var(--a1) 55%,transparent);border-radius:16px;padding:16px;margin:14px 0;line-height:1.75;font-size:15px}
+.ratecalc b{color:var(--a1)}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{text-align:left;color:var(--mut);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:10px 8px;border-bottom:1px solid var(--line)}
 td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
@@ -161,6 +171,17 @@ td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
       <div class="field"><label>Notice Bar (বাংলা)</label><input id="setNoticeBn" placeholder="উপরে দেখানো নোটিশ"></div>
       <div class="field"><label>Notice Bar (English)</label><input id="setNoticeEn" placeholder="Top notice text"></div>
     </div>
+    <div class="field" style="margin-top:16px"><label>🎨 Website Theme Colour (Main Site + Card Animation)</label>
+      <div class="themes" id="themePicker">
+        <button type="button" class="themebtn" data-theme="pink-violet" onclick="pickTheme('pink-violet')"><div class="sw" style="background:linear-gradient(135deg,#ec4899,#8b5cf6)"></div><b>Pink Violet</b><span>ডিফল্ট থিম</span></button>
+        <button type="button" class="themebtn" data-theme="blue-cyan" onclick="pickTheme('blue-cyan')"><div class="sw" style="background:linear-gradient(135deg,#0ea5e9,#22d3ee)"></div><b>Blue Cyan</b><span>নীল থিম</span></button>
+        <button type="button" class="themebtn" data-theme="emerald-lime" onclick="pickTheme('emerald-lime')"><div class="sw" style="background:linear-gradient(135deg,#10b981,#84cc16)"></div><b>Emerald Lime</b><span>সবুজ থিম</span></button>
+        <button type="button" class="themebtn" data-theme="orange-red" onclick="pickTheme('orange-red')"><div class="sw" style="background:linear-gradient(135deg,#f97316,#ef4444)"></div><b>Orange Red</b><span>কমলা থিম</span></button>
+        <button type="button" class="themebtn" data-theme="purple-gold" onclick="pickTheme('purple-gold')"><div class="sw" style="background:linear-gradient(135deg,#a855f7,#f59e0b)"></div><b>Purple Gold</b><span>বেগুনি-সোনালি</span></button>
+      </div>
+      <input type="hidden" id="setTheme" value="pink-violet">
+      <p style="color:var(--mut);font-size:12.5px;margin-top:8px">থিম সিলেক্ট করে নিচের Save বাটনে চাপ দিলেই main site-এর colour live change হয়ে যাবে।</p>
+    </div>
     <button class="btn" style="width:100%;padding:14px;margin-top:14px" id="saveSettingsBtn" onclick="saveSettings()">Save — Main Site-এ লাইভ আপডেট করুন</button>
   </section>
 </main>
@@ -180,7 +201,7 @@ const FIREBASE_CONFIG = {
       appId: "1:572445033374:web:ab683a7e9d57c70a1dcc8f",
       measurementId: "G-5RMSTHTQMS"
     };
-const DEFAULT_SETTINGS = {"usdToBdt": 130, "markupPercent": 40, "bkash": "01872810600", "nagad": "", "whatsapp": "8801872810600", "telegram": "amin_support99", "noticeBn": "bKash / Nagad পেমেন্টে অর্ডার করুন — পেমেন্ট যাচাইয়ের পর ইনস্ট্যান্ট ডেলিভারি", "noticeEn": "Order with bKash / Nagad — instant delivery after payment verification", "announcements": []};
+const DEFAULT_SETTINGS = {"usdToBdt": 130, "markupPercent": 40, "bkash": "01872810600", "nagad": "", "whatsapp": "8801872810600", "telegram": "amin_support99", "noticeBn": "bKash / Nagad পেমেন্টে অর্ডার করুন — পেমেন্ট যাচাইয়ের পর ইনস্ট্যান্ট ডেলিভারি", "noticeEn": "Order with bKash / Nagad — instant delivery after payment verification", "announcements": [], "theme": "pink-violet"};
 const SEED_PRODUCTS = [
       { id: 1, name: "Lenny Products Offers (8 plans)", baseUsd: 2.00, stock: 8, image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500&q=80", desc_bn: "৮টি প্রিমিয়াম সার্ভিস বান্ডেল আনলকড লাইসেন্স অ্যাক্টিভেশন।", desc_en: "8 Premium service bundle unlocked license activation.", highlight_bn: "⚠️ সতর্কতা: ইনস্ট্যান্ট ডেলিভারি ও ফুল ভ্যালিডিটি সাপোর্ট প্রদান করা হবে।", highlight_en: "⚠️ Notice: Instant delivery with full warranty & validity support." },
       { id: 2, name: "Email Accounts (2 plans)", baseUsd: 0.20, stock: 3016, image: "https://images.unsplash.com/photo-1596526131083-e8c633c948d2?w=500&q=80", desc_bn: "ফুল ভেরিফাইড ওয়েবমেইল সাপোর্ট সহ ফ্রেশ বাল্ক মেইল অ্যাকাউন্ট।", desc_en: "Fully verified webmail supported fresh bulk mail accounts.", highlight_bn: "⚠️ সতর্কতা: ক্লিন আইপিতে তৈরি, কোনো নম্বর ভেরিফিকেশন লাগবে না।", highlight_en: "⚠️ Notice: Created on clean IPs. No mobile verification required." },
@@ -423,6 +444,12 @@ async function seedProducts(){
 }
 
 /* ---- settings: rate + markup + payment ---- */
+function applyAdminTheme(th){
+  if (!th || th==="pink-violet") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme", th);
+  document.querySelectorAll("#themePicker .themebtn").forEach(b=>b.classList.toggle("on", b.dataset.theme===(th||"pink-violet")));
+}
+function pickTheme(th){ $("setTheme").value=th; applyAdminTheme(th); }
 function fillSettings(){
   // prefill from saved data; never blank out live numbers on first save
   $("setRate").value=settings.usdToBdt??130;
@@ -433,6 +460,8 @@ function fillSettings(){
   $("setTelegram").value=settings.telegram||"";
   $("setNoticeBn").value=settings.noticeBn||"";
   $("setNoticeEn").value=settings.noticeEn||"";
+  $("setTheme").value=settings.theme||"pink-violet";
+  applyAdminTheme(settings.theme||"pink-violet");
   previewRate();
 }
 function previewRate(){
@@ -456,13 +485,14 @@ async function saveSettings(){
     bkash:$("setBkash").value.trim(), nagad:$("setNagad").value.trim(),
     whatsapp:$("setWhatsapp").value.trim(), telegram:$("setTelegram").value.trim().replace(/^@/,""),
     noticeBn:$("setNoticeBn").value.trim(), noticeEn:$("setNoticeEn").value.trim(),
+    theme:$("setTheme").value||"pink-violet",
     updatedAt:Date.now()
   });
   const btn=$("saveSettingsBtn"); btn.disabled=true; btn.textContent="Save হচ্ছে…";
   try{
     await db.ref("store_settings").set(next);
     const back=(await db.ref("store_settings").once("value")).val()||{};
-    if (parseFloat(back.usdToBdt)!==r || parseFloat(back.markupPercent)!==m) throw new Error("readback mismatch");
+    if (parseFloat(back.usdToBdt)!==r || parseFloat(back.markupPercent)!==m || back.theme!==next.theme) throw new Error("readback mismatch");
     settings=Object.assign({},DEFAULT_SETTINGS,back);
     showOk("setOk",`Save হয়েছে ✓ Main site-এ এখন 1$ = ${(r*(1+m/100)).toFixed(2)}৳ রেটে (আসল ${r}৳ + ${m}%) সব দাম USD + BDT অটো দেখাবে।`);
     renderProducts();

@@ -8,16 +8,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0a14;--bg2:#14101f;--card:#1a1428;--card2:#211936;--line:rgba(255,255,255,.09);--txt:#f5f2ff;--mut:#a79fc0;--pink:#ec4899;--vio:#8b5cf6;--grad:linear-gradient(135deg,#ec4899,#8b5cf6);--green:#22c55e;--red:#ef4444;--amber:#f59e0b;--r:20px}
+/* themes: admin panel theke settings.theme diye change hoy */
+:root{--bg:#0d0a14;--bg2:#14101f;--card:#1a1428;--card2:#211936;--line:rgba(255,255,255,.09);--txt:#f5f2ff;--mut:#a79fc0;--a1:#ec4899;--a2:#8b5cf6;--pink:var(--a1);--vio:var(--a2);--grad:linear-gradient(135deg,var(--a1),var(--a2));--green:#22c55e;--red:#ef4444;--amber:#f59e0b;--r:20px}
+html[data-theme="blue-cyan"]{--bg:#06121d;--bg2:#0a1a29;--card:#0d2136;--card2:#122c47;--mut:#9db8cc;--a1:#0ea5e9;--a2:#22d3ee}
+html[data-theme="emerald-lime"]{--bg:#06130c;--bg2:#0a1f14;--card:#0e2a1b;--card2:#133824;--mut:#9fc7ae;--a1:#10b981;--a2:#84cc16}
+html[data-theme="orange-red"]{--bg:#160b06;--bg2:#211008;--card:#2b160c;--card2:#3a1e10;--mut:#cdb09d;--a1:#f97316;--a2:#ef4444}
+html[data-theme="purple-gold"]{--bg:#120e1e;--bg2:#1a1430;--card:#221a3f;--card2:#2d2254;--mut:#b3a6d6;--a1:#a855f7;--a2:#f59e0b}
+body{transition:background .4s,color .4s}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--txt);font-family:"Hind Siliguri","Plus Jakarta Sans",sans-serif;-webkit-tap-highlight-color:transparent}
 a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;border:none}input,select,textarea{font-family:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
-header{position:sticky;top:0;z-index:60;background:rgba(13,10,20,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .hbar{display:flex;align-items:center;gap:10px;padding:12px 0}
 .iconbtn{width:42px;height:42px;border-radius:13px;background:var(--card);color:var(--txt);display:grid;place-items:center;font-size:19px;border:1px solid var(--line);flex:none;position:relative}
 .logo{display:flex;align-items:center;gap:10px;font-family:"Plus Jakarta Sans";font-weight:800;font-size:19px;letter-spacing:-.02em;white-space:nowrap}
-.logo-mark{width:40px;height:40px;border-radius:13px;background:var(--grad);display:grid;place-items:center;font-size:17px;box-shadow:0 8px 24px rgba(236,72,153,.35)}
+.logo-mark{width:40px;height:40px;border-radius:13px;background:var(--grad);display:grid;place-items:center;font-size:17px;box-shadow:0 8px 24px color-mix(in srgb,var(--a1) 40%,transparent)}
 .logo small{display:block;font-size:10px;letter-spacing:.18em;color:var(--mut);font-weight:700}
 .hsp{flex:1}
 .langbtn{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
@@ -29,15 +35,15 @@ header{position:sticky;top:0;z-index:60;background:rgba(13,10,20,.92);backdrop-f
 .searchbar .box{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 14px}
 .searchbar input{flex:1;background:none;border:none;outline:none;color:var(--txt);padding:14px 0;font-size:16px}
 .searchbar button{background:none;color:var(--mut);font-size:18px}
-.noticebar{background:linear-gradient(90deg,rgba(236,72,153,.16),rgba(139,92,246,.16));border-bottom:1px solid var(--line);font-size:13.5px;padding:8px 0;text-align:center;color:#f9d7ea}
+.noticebar{background:linear-gradient(90deg,color-mix(in srgb,var(--a1) 18%,transparent),color-mix(in srgb,var(--a2) 18%,transparent));border-bottom:1px solid var(--line);font-size:13.5px;padding:8px 0;text-align:center;color:var(--txt)}
 .hero{padding:44px 0 26px;text-align:center;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:-40% 10% auto;height:420px;background:radial-gradient(closest-side,rgba(236,72,153,.28),rgba(139,92,246,.14),transparent);filter:blur(10px);pointer-events:none}
+.hero:before{content:"";position:absolute;inset:-40% 10% auto;height:420px;background:radial-gradient(closest-side,color-mix(in srgb,var(--a1) 30%,transparent),color-mix(in srgb,var(--a2) 16%,transparent),transparent);filter:blur(10px);pointer-events:none}
 .hero h1{font-family:"Plus Jakarta Sans","Hind Siliguri";font-size:clamp(30px,6vw,54px);line-height:1.12;font-weight:800;letter-spacing:-.02em;position:relative}
 .hero h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{color:var(--mut);max-width:640px;margin:14px auto 0;font-size:16.5px;position:relative}
 .pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px;position:relative}
 .pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600}
-.pill b{color:#f9a8d4}
+.pill b{color:var(--a1)}
 .ratebar{margin-top:16px;font-size:13.5px;color:var(--mut);position:relative}
 .ratebar b{color:var(--txt)}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 12px}
@@ -51,12 +57,14 @@ header{position:sticky;top:0;z-index:60;background:rgba(13,10,20,.92);backdrop-f
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding-bottom:10px}
 @media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1080px){.grid{grid-template-columns:repeat(4,1fr)}}
-.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:8px;transition:transform .18s,border-color .18s}
-.card:hover{transform:translateY(-3px);border-color:rgba(236,72,153,.45)}
-.thumb{height:118px;border-radius:15px;background:radial-gradient(120% 140% at 50% 0%,rgba(139,92,246,.35),rgba(236,72,153,.12) 55%,rgba(255,255,255,.03));display:grid;place-items:center;overflow:hidden;position:relative}
-.thumb img{max-width:82%;max-height:88px;object-fit:contain;border-radius:10px}
+@keyframes cardIn{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:8px;transition:transform .25s,border-color .25s,box-shadow .25s;animation:cardIn .55s cubic-bezier(.22,.9,.32,1) both}
+.card:hover{transform:translateY(-6px) scale(1.015);border-color:color-mix(in srgb,var(--a1) 55%,transparent);box-shadow:0 18px 38px color-mix(in srgb,var(--a1) 22%,transparent)}
+.thumb{height:118px;border-radius:15px;background:radial-gradient(120% 140% at 50% 0%,color-mix(in srgb,var(--a2) 38%,transparent),color-mix(in srgb,var(--a1) 14%,transparent) 55%,rgba(255,255,255,.03));display:grid;place-items:center;overflow:hidden;position:relative}
+.thumb img{max-width:82%;max-height:88px;object-fit:contain;border-radius:10px;transition:transform .35s cubic-bezier(.22,.9,.32,1)}
+.card:hover .thumb img{transform:scale(1.09) rotate(-1.5deg)}
 .thumb .letter{font-family:"Plus Jakarta Sans";font-size:44px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.cat{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#f9a8d4;font-weight:700}
+.cat{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--a1);font-weight:700}
 .pname{font-weight:700;font-size:15.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:42px;cursor:pointer}
 .pdesc{color:var(--mut);font-size:13px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .badges{display:flex;gap:6px;flex-wrap:wrap}
@@ -65,9 +73,10 @@ header{position:sticky;top:0;z-index:60;background:rgba(13,10,20,.92);backdrop-f
 .badge.inst{background:rgba(245,158,11,.15);color:#fcd34d}
 .price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:auto}
 .price .usd{font-family:"Plus Jakarta Sans";font-size:21px;font-weight:800}
-.price .bdt{font-size:16px;font-weight:700;color:#f9a8d4}
+.price .bdt{font-size:16px;font-weight:700;color:var(--a1)}
 .price .per{font-size:11.5px;color:var(--mut)}
-.buy{background:var(--grad);color:#fff;font-weight:700;border-radius:14px;padding:12px;font-size:15px;width:100%}
+.buy{background:var(--grad);color:#fff;font-weight:700;border-radius:14px;padding:12px;font-size:15px;width:100%;transition:filter .2s,transform .2s}
+.buy:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px)}
 .buy:disabled{background:#342b4d;color:var(--mut);cursor:not-allowed}
 .trust{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:34px 0}
 @media(min-width:860px){.trust{grid-template-columns:repeat(4,1fr)}}
@@ -97,8 +106,8 @@ footer a,footer button.flink{display:block;color:#d8d2ec;font-size:14.5px;margin
 .field input:focus,.field select:focus{border-color:var(--pink)}
 .payopt{display:flex;gap:10px}
 .payopt button{flex:1;background:var(--card);border:1.5px solid var(--line);color:var(--txt);border-radius:16px;padding:14px;font-weight:800;font-size:16px}
-.payopt button.on{border-color:var(--pink);background:rgba(236,72,153,.12)}
-.paynum{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px dashed rgba(236,72,153,.5);border-radius:16px;padding:14px 16px;margin:12px 0}
+.payopt button.on{border-color:var(--pink);background:color-mix(in srgb,var(--a1) 14%,transparent)}
+.paynum{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px dashed color-mix(in srgb,var(--a1) 55%,transparent);border-radius:16px;padding:14px 16px;margin:12px 0}
 .paynum .num{font-family:"Plus Jakarta Sans";font-size:20px;font-weight:800;letter-spacing:.04em}
 .copybtn{background:var(--grad);color:#fff;border-radius:11px;padding:9px 14px;font-weight:700}
 .sumbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:14px}
@@ -115,6 +124,7 @@ footer a,footer button.flink{display:block;color:#d8d2ec;font-size:14.5px;margin
 .relgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
 .annitem{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
 .annitem p{color:var(--mut);font-size:14px;line-height:1.55;margin-top:4px}
+@media(prefers-reduced-motion:reduce){.card{animation:none}.card:hover,.card:hover .thumb img{transform:none}}
 @media(max-width:560px){.signin{padding:10px 13px}.logo{font-size:16px}.logo small{display:none}.langbtn button{padding:5px 9px}}
 </style>
 </head>
@@ -129,7 +139,7 @@ footer a,footer button.flink{display:block;color:#d8d2ec;font-size:14.5px;margin
       <div class="langbtn"><button id="langBn" onclick="setLang('bn')">বাংলা</button><button id="langEn" onclick="setLang('en')">EN</button></div>
       <button class="iconbtn" onclick="toggleSearch()" aria-label="Search">⌕</button>
       <button class="iconbtn" onclick="openAnn()" aria-label="Announcements">🔔<span class="bell-dot"></span></button>
-      <button class="signin" id="trackBtn" onclick="openTrack()">Track Order</button>
+      <button class="signin" id="authBtn" onclick="openAuthOrAccount()">Login</button>
     </div>
     <div class="searchbar" id="searchBar"><div class="box"><span>⌕</span><input id="topSearch" placeholder="Search products…" oninput="syncSearch(this.value)"><button onclick="clearSearch()">×</button></div></div>
   </div>
@@ -140,6 +150,7 @@ footer a,footer button.flink{display:block;color:#d8d2ec;font-size:14.5px;margin
   <a class="logo" href="#" onclick="goHome(event)"><span class="logo-mark">PZ</span><span>Premium Zone BD</span></a>
   <h3 id="dCatH">Categories</h3><div id="drawerCats"></div>
   <h3 id="dAccH">Account</h3>
+  <div id="drawerAccount"></div>
   <button class="ditem" onclick="closeDrawer();openTrack()"><span>📦 <span data-i="track">Track Order</span></span><span>›</span></button>
   <h3 id="dSupH">Support</h3>
   <div id="drawerSupport"></div>
@@ -182,6 +193,8 @@ footer a,footer button.flink{display:block;color:#d8d2ec;font-size:14.5px;margin
     </div>
     <div><h4>Shop</h4><div id="footCats"></div></div>
     <div><h4>Account</h4>
+      <button class="flink" onclick="openAuthOrAccount()">👤 Login / Register</button>
+      <button class="flink" onclick="openMyOrders()">🧾 All Orders</button>
       <button class="flink" onclick="openTrack()" data-i="track">Track Order</button>
       <button class="flink" onclick="openAnn()" data-i="ann">Announcements</button>
     </div>
@@ -208,7 +221,7 @@ const FIREBASE_CONFIG = {
       appId: "1:572445033374:web:ab683a7e9d57c70a1dcc8f",
       measurementId: "G-5RMSTHTQMS"
     };
-const DEFAULT_SETTINGS = {"usdToBdt": 130, "markupPercent": 40, "bkash": "01872810600", "nagad": "", "whatsapp": "8801872810600", "telegram": "amin_support99", "noticeBn": "bKash / Nagad পেমেন্টে অর্ডার করুন — পেমেন্ট যাচাইয়ের পর ইনস্ট্যান্ট ডেলিভারি", "noticeEn": "Order with bKash / Nagad — instant delivery after payment verification", "announcements": []};
+const DEFAULT_SETTINGS = {"usdToBdt": 130, "markupPercent": 40, "bkash": "01872810600", "nagad": "", "whatsapp": "8801872810600", "telegram": "amin_support99", "noticeBn": "bKash / Nagad পেমেন্টে অর্ডার করুন — পেমেন্ট যাচাইয়ের পর ইনস্ট্যান্ট ডেলিভারি", "noticeEn": "Order with bKash / Nagad — instant delivery after payment verification", "announcements": [], "theme": "pink-violet"};
 const FALLBACK_PRODUCTS = [
       { id: 1, name: "Lenny Products Offers (8 plans)", baseUsd: 2.00, stock: 8, image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500&q=80", desc_bn: "৮টি প্রিমিয়াম সার্ভিস বান্ডেল আনলকড লাইসেন্স অ্যাক্টিভেশন।", desc_en: "8 Premium service bundle unlocked license activation.", highlight_bn: "⚠️ সতর্কতা: ইনস্ট্যান্ট ডেলিভারি ও ফুল ভ্যালিডিটি সাপোর্ট প্রদান করা হবে।", highlight_en: "⚠️ Notice: Instant delivery with full warranty & validity support." },
       { id: 2, name: "Email Accounts (2 plans)", baseUsd: 0.20, stock: 3016, image: "https://images.unsplash.com/photo-1596526131083-e8c633c948d2?w=500&q=80", desc_bn: "ফুল ভেরিফাইড ওয়েবমেইল সাপোর্ট সহ ফ্রেশ বাল্ক মেইল অ্যাকাউন্ট।", desc_en: "Fully verified webmail supported fresh bulk mail accounts.", highlight_bn: "⚠️ সতর্কতা: ক্লিন আইপিতে তৈরি, কোনো নম্বর ভেরিফিকেশন লাগবে না।", highlight_en: "⚠️ Notice: Created on clean IPs. No mobile verification required." },
@@ -369,11 +382,11 @@ function filtered(){
     || String(a.name).localeCompare(String(b.name)));
   return list;
 }
-function cardHtml(p){
+function cardHtml(p,i){
   const pr = priceOf(p), out = !(p.stock>0);
   const img = p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=letter>${esc((p.name||'?').trim()[0]||'?')}</span>'">`
                       : `<span class="letter">${esc((p.name||'?').trim()[0]||'?')}</span>`;
-  return `<article class="card">
+  return `<article class="card" style="animation-delay:${Math.min((i||0)*45,540)}ms">
     <div class="thumb" onclick="openDetail('${esc(p.key)}')">${img}</div>
     <div class="cat">${esc(categoryOf(p))}</div>
     <div class="pname" onclick="openDetail('${esc(p.key)}')">${esc(p.name)}</div>
@@ -388,7 +401,7 @@ function cardHtml(p){
 }
 function render(){
   const list = filtered();
-  $("grid").innerHTML = list.map(cardHtml).join("");
+  $("grid").innerHTML = list.map((p,i)=>cardHtml(p,i)).join("");
   $("emptyBox").style.display = list.length ? "none" : "block";
   $("emptyBox").textContent = t().empty;
   $("countLabel").textContent = t().showing(list.length, products.length);
@@ -415,7 +428,7 @@ function renderAll(){
   $("langBn").classList.toggle("on", lang==="bn");
   $("langEn").classList.toggle("on", lang==="en");
   document.querySelectorAll("[data-i]").forEach(el=>{ const k=el.getAttribute("data-i"); if(t()[k]) el.textContent=t()[k]; });
-  $("trackBtn").textContent = t().track;
+  applyTheme(); renderAccount();
   $("dCatH").textContent = t().cats; $("dAccH").textContent = t().acc; $("dSupH").textContent = t().sup;
   $("heroTitle").innerHTML = t().heroT;
   $("heroSub").textContent = t().heroS;
@@ -431,6 +444,11 @@ function renderAll(){
   $("footSupport").innerHTML = supportLinks().replaceAll('class="ditem"','class="flink"');
   $("copyLine").textContent = "© " + new Date().getFullYear() + " Premium Zone BD";
   render();
+}
+function applyTheme(){
+  const th = settings.theme || "pink-violet";
+  if (th === "pink-violet") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme", th);
 }
 function setLang(l){ lang=l; localStorage.setItem("pzb_lang",l); renderAll(); if($("detailView").style.display!=="none" && currentKey) openDetail(currentKey,true); }
 function setCat(c){ state.cat=c; state.q=""; $("searchInput").value=""; $("topSearch").value=""; goHome(); render(); }
@@ -505,8 +523,8 @@ function renderCheckout(){
       <div class="sumrow"><span class="mut">${bn?"দাম (BDT) — পেমেন্ট করতে হবে":"Price (BDT) — amount to pay"}</span><b style="color:#f9a8d4">${fmtBdt(pr.bdt)}</b></div>
     </div>
     <div class="err" id="coErr"></div>
-    <div class="field"><label>${bn?"আপনার নাম":"Your Name"}</label><input id="coName" placeholder="${bn?"নাম লিখুন":"Enter name"}"></div>
-    <div class="field"><label>WhatsApp ${bn?"নম্বর":"Number"} *</label><input id="coPhone" inputmode="tel" placeholder="01XXXXXXXXX"></div>
+    <div class="field"><label>${bn?"আপনার নাম":"Your Name"}</label><input id="coName" placeholder="${bn?"নাম লিখুন":"Enter name"}" value="${esc(currentUser?currentUser.name:"")}"></div>
+    <div class="field"><label>WhatsApp ${bn?"নম্বর":"Number"} *</label><input id="coPhone" inputmode="tel" placeholder="01XXXXXXXXX" value="${esc(currentUser?localPhone(currentUser.phone):"")}"></div>
     <div class="field"><label>Email (${bn?"ঐচ্ছিক":"optional"})</label><input id="coEmail" inputmode="email" placeholder="you@email.com"></div>
     <div class="field"><label>${bn?"পেমেন্ট মাধ্যম":"Payment Method"}</label>
       <div class="payopt">
@@ -517,7 +535,7 @@ function renderCheckout(){
     ${num ? `<div style="font-size:13.5px;color:var(--mut)">${bn?`এই ${payMethod} নম্বরে <b style="color:var(--txt)">${fmtBdt(pr.bdt)}</b> Send Money করুন:`:`Send Money <b style="color:var(--txt)">${fmtBdt(pr.bdt)}</b> to this ${payMethod} number:`}</div>
     <div class="paynum"><span class="num">${esc(num)}</span><button class="copybtn" onclick="copyText('${esc(num)}')">${bn?"কপি":"Copy"}</button></div>`
     : `<div class="err" style="display:block">${bn?`${payMethod} নম্বর এখনো সেট করা হয়নি — WhatsApp-এ যোগাযোগ করে অর্ডার করুন।`:`${payMethod} number is not set yet — please order via WhatsApp.`}</div>`}
-    <div class="field"><label>${bn?"যে নম্বর থেকে পেমেন্ট করেছেন":"Sender Number"} *</label><input id="coSender" inputmode="tel" placeholder="01XXXXXXXXX"></div>
+    <div class="field"><label>${bn?"যে নম্বর থেকে পেমেন্ট করেছেন":"Sender Number"} *</label><input id="coSender" inputmode="tel" placeholder="01XXXXXXXXX" value="${esc(currentUser?localPhone(currentUser.phone):"")}"></div>
     <div class="field"><label>Transaction ID (TrxID) *</label><input id="coTrx" placeholder="${bn?"পেমেন্টের TrxID লিখুন":"Enter payment TrxID"}"></div>
     <button class="bigbtn" id="coBtn" onclick="placeOrder()">${bn?"অর্ডার কনফার্ম করুন":"Place Order"} • ${fmtBdt(pr.bdt)}</button>
     <p style="color:var(--mut);font-size:12.5px;text-align:center;margin-top:11px">${bn?"পেমেন্ট যাচাইয়ের পর ডেলিভারি দেওয়া হবে। ভুল TrxID দিলে অর্ডার বাতিল হতে পারে।":"Delivery after payment verification. A wrong TrxID may cancel the order."}</p>
@@ -546,6 +564,7 @@ async function placeOrder(){
     rate: rate(), markupPercent: markup(),
     paymentMethod: payMethod, payNumber: payNumber(),
     customerName: name, customerPhone: phone, customerEmail: email,
+    userPhone: normPhone(phone), registeredUser: !!currentUser,
     senderNumber: sender, trxId: trx,
     highlight: highlightOf(p), timestamp: new Date().toLocaleString(),
     createdAt: Date.now(), status: "Pending"
@@ -609,6 +628,160 @@ async function doTrack(){
       <div class="sumrow"><span class="mut">${bn?"স্ট্যাটাস":"Status"}</span><b>${status}</b></div>
     </div>`;
   }catch(e){ fail(bn?"খুঁজতে সমস্যা হয়েছে — আবার চেষ্টা করুন।":"Search failed — try again."); }
+}
+
+
+/* ---- user account: register / login (name + mobile + password) ---- */
+let currentUser = null;
+try{ currentUser = JSON.parse(localStorage.getItem("pzb_user") || "null"); }catch(e){ currentUser = null; }
+function normPhone(s){
+  let d = String(s||"").replace(/\D/g,"");
+  if (d.startsWith("880")) return d;
+  if (d.startsWith("0")) return "880" + d.slice(1);
+  if (d.length === 10 && d.startsWith("1")) return "880" + d;
+  return d;
+}
+function localPhone(p){ const d = normPhone(p); return d.startsWith("880") ? "0" + d.slice(3) : d; }
+function validPhone(p){ return /^8801\d{9}$/.test(normPhone(p)); }
+async function hashPass(phone, pass){
+  const text = "pzb:" + normPhone(phone) + ":" + pass;
+  if (window.crypto && crypto.subtle){
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
+  }
+  let h = 0; for (let i=0;i<text.length;i++){ h = ((h<<5)-h+text.charCodeAt(i))|0; }
+  return "h" + (h>>>0).toString(16);
+}
+function saveSession(u){
+  currentUser = u;
+  if (u) localStorage.setItem("pzb_user", JSON.stringify(u));
+  else localStorage.removeItem("pzb_user");
+  renderAccount();
+}
+function renderAccount(){
+  const bn = lang==="bn", btn = $("authBtn"), box = $("drawerAccount");
+  if (!btn || !box) return;
+  if (currentUser){
+    btn.textContent = "👤 " + String(currentUser.name||"").split(" ")[0];
+    box.innerHTML = `
+      <div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px">
+        <b>${esc(currentUser.name)}</b><br><span style="color:var(--mut);font-size:13px">📱 ${esc(localPhone(currentUser.phone))}</span>
+      </div>
+      <button class="ditem" onclick="closeDrawer();openMyOrders()"><span>🧾 All Orders ${bn?"(আমার সব অর্ডার)":"(My Orders)"}</span><span>›</span></button>
+      <button class="ditem" onclick="closeDrawer();doLogout()"><span>🚪 ${bn?"লগআউট":"Logout"}</span><span>›</span></button>`;
+  } else {
+    btn.textContent = bn ? "লগইন" : "Login";
+    box.innerHTML = `
+      <button class="ditem" onclick="closeDrawer();openAuth('login')"><span>👤 ${bn?"লগইন করুন":"Login"}</span><span>›</span></button>
+      <button class="ditem" onclick="closeDrawer();openAuth('register')"><span>✨ ${bn?"নতুন অ্যাকাউন্ট খুলুন":"Create Account"}</span><span>›</span></button>`;
+  }
+}
+function openAuthOrAccount(){ if (currentUser) openMyOrders(); else openAuth("login"); }
+let authMode = "login";
+function openAuth(mode){
+  authMode = mode || "login";
+  const bn = lang==="bn", reg = authMode==="register";
+  openModal(`
+    <div style="text-align:center;margin-bottom:6px"><div style="font-size:40px">${reg?"✨":"👤"}</div>
+    <h2 style="font-size:21px">${reg ? (bn?"নতুন অ্যাকাউন্ট খুলুন":"Create Account") : (bn?"লগইন করুন":"Login")}</h2>
+    <p style="color:var(--mut);font-size:13.5px;margin-top:5px">${bn?"একবার লগইন করলেই অর্ডারের সময় নাম ও WhatsApp নম্বর আর বারবার লিখতে হবে না।":"Login once — your name and WhatsApp number will fill in automatically at checkout."}</p></div>
+    <div class="tabs" style="justify-content:center">
+      <button class="tab ${!reg?'on':''}" onclick="openAuth('login')">${bn?"লগইন":"Login"}</button>
+      <button class="tab ${reg?'on':''}" onclick="openAuth('register')">${bn?"রেজিস্টার":"Register"}</button>
+    </div>
+    <div class="err" id="authErr"></div>
+    ${reg?`<div class="field"><label>${bn?"আপনার নাম":"Your Name"} *</label><input id="auName" placeholder="${bn?"নাম লিখুন":"Enter name"}"></div>`:""}
+    <div class="field"><label>${bn?"মোবাইল / WhatsApp নম্বর":"Mobile / WhatsApp Number"} *</label><input id="auPhone" inputmode="tel" placeholder="01XXXXXXXXX"></div>
+    <div class="field"><label>${bn?"পাসওয়ার্ড":"Password"} *</label><input id="auPass" type="password" placeholder="${bn?"পাসওয়ার্ড দিন":"Enter password"}"></div>
+    ${reg?`<div class="field"><label>${bn?"পাসওয়ার্ড আবার দিন":"Confirm Password"} *</label><input id="auPass2" type="password" placeholder="${bn?"আবার পাসওয়ার্ড দিন":"Repeat password"}"></div>`:""}
+    <button class="bigbtn" id="authBtn2" onclick="${reg?"doRegister()":"doLogin()"}">${reg ? (bn?"অ্যাকাউন্ট খুলুন":"Create Account") : (bn?"লগইন করুন":"Login")}</button>
+    <p style="color:var(--mut);font-size:12.5px;text-align:center;margin-top:11px">${bn?"পাসওয়ার্ড ভুলে গেলে WhatsApp-এ যোগাযোগ করুন।":"Forgot password? Contact us on WhatsApp."}</p>`);
+}
+function authFail(m){ const e=$("authErr"); e.textContent=m; e.style.display="block"; }
+async function doRegister(){
+  const bn = lang==="bn";
+  const name = $("auName").value.trim(), phone = normPhone($("auPhone").value),
+        pass = $("auPass").value, pass2 = $("auPass2").value;
+  if (!name) return authFail(bn?"আপনার নাম দিন।":"Enter your name.");
+  if (!validPhone(phone)) return authFail(bn?"সঠিক মোবাইল নম্বর দিন (01XXXXXXXXX)।":"Enter a valid mobile number (01XXXXXXXXX).");
+  if (pass.length < 4) return authFail(bn?"পাসওয়ার্ড কমপক্ষে ৪ অক্ষরের দিন।":"Password must be at least 4 characters.");
+  if (pass !== pass2) return authFail(bn?"দুইবার দেওয়া পাসওয়ার্ড মিলছে না।":"Passwords do not match.");
+  if (!db) return authFail(bn?"লাইভ সংযোগ নেই — পরে চেষ্টা করুন।":"No live connection — try later.");
+  const btn = $("authBtn2"); btn.disabled = true;
+  try{
+    const snap = await db.ref("users/"+phone).once("value");
+    if (snap.val()){ btn.disabled=false; return authFail(bn?"এই নম্বরে আগেই অ্যাকাউন্ট আছে — লগইন করুন।":"Account already exists for this number — please login."); }
+    const user = {name, phone, whatsapp: phone, passHash: await hashPass(phone, pass), createdAt: Date.now()};
+    await db.ref("users/"+phone).set(user);
+    saveSession({name, phone});
+    closeModal(); toast(bn?"অ্যাকাউন্ট তৈরি হয়েছে, স্বাগতম "+name+" ✓":"Account created, welcome "+name+" ✓");
+  }catch(e){ btn.disabled=false; authFail(bn?"অ্যাকাউন্ট খোলা যায়নি — আবার চেষ্টা করুন।":"Could not create account — try again."); }
+}
+async function doLogin(){
+  const bn = lang==="bn";
+  const phone = normPhone($("auPhone").value), pass = $("auPass").value;
+  if (!validPhone(phone)) return authFail(bn?"সঠিক মোবাইল নম্বর দিন (01XXXXXXXXX)।":"Enter a valid mobile number (01XXXXXXXXX).");
+  if (!pass) return authFail(bn?"পাসওয়ার্ড দিন।":"Enter your password.");
+  if (!db) return authFail(bn?"লাইভ সংযোগ নেই — পরে চেষ্টা করুন।":"No live connection — try later.");
+  const btn = $("authBtn2"); btn.disabled = true;
+  try{
+    const snap = await db.ref("users/"+phone).once("value");
+    const u = snap.val();
+    if (!u){ btn.disabled=false; return authFail(bn?"এই নম্বরে অ্যাকাউন্ট নেই — আগে রেজিস্টার করুন।":"No account for this number — register first."); }
+    if (u.passHash !== await hashPass(phone, pass)){ btn.disabled=false; return authFail(bn?"পাসওয়ার্ড ভুল হয়েছে।":"Wrong password."); }
+    saveSession({name: u.name, phone});
+    closeModal(); toast(bn?"লগইন হয়েছে, স্বাগতম "+u.name+" ✓":"Logged in, welcome "+u.name+" ✓");
+  }catch(e){ btn.disabled=false; authFail(bn?"লগইন হয়নি — আবার চেষ্টা করুন।":"Login failed — try again."); }
+}
+function doLogout(){
+  saveSession(null);
+  toast(lang==="bn"?"লগআউট হয়েছে ✓":"Logged out ✓");
+}
+/* ---- all orders of the logged-in user ---- */
+async function openMyOrders(){
+  const bn = lang==="bn";
+  if (!currentUser){ openAuth("login"); return; }
+  openModal(`<h2 style="font-size:21px;margin-bottom:6px">🧾 All Orders</h2>
+    <p style="color:var(--mut);font-size:14px;margin-bottom:14px">${esc(currentUser.name)} • 📱 ${esc(localPhone(currentUser.phone))}</p>
+    <div id="myOrdersBox"><p style="color:var(--mut)">${bn?"অর্ডার খোঁজা হচ্ছে…":"Loading your orders…"}</p></div>
+    <button class="ghostbtn" onclick="doLogout();closeModal()">🚪 ${bn?"লগআউট":"Logout"}</button>`);
+  const box = $("myOrdersBox");
+  if (!db){ box.innerHTML = `<p style="color:var(--mut)">${bn?"লাইভ সংযোগ নেই — পরে চেষ্টা করুন।":"No live connection — try later."}</p>`; return; }
+  try{
+    const phone = normPhone(currentUser.phone), local = localPhone(phone);
+    const found = new Map();
+    for (const [node,status] of [["pending_orders", bn?"⏳ পেমেন্ট যাচাই চলছে":"⏳ Pending"],
+                                 ["completed_orders", bn?"✅ সম্পন্ন":"✅ Completed"]]){
+      const queries = [
+        db.ref(node).orderByChild("userPhone").equalTo(phone).once("value"),
+        db.ref(node).orderByChild("customerPhone").equalTo(local).once("value"),
+        db.ref(node).orderByChild("customerPhone").equalTo(phone).once("value"),
+        db.ref(node).orderByChild("customerPhone").equalTo("+"+phone).once("value")
+      ];
+      const snaps = await Promise.all(queries.map(q=>q.catch(()=>null)));
+      snaps.forEach(snap=>{
+        const v = (snap && snap.val()) || {};
+        Object.values(v).forEach(o=>{
+          if (o && normPhone(o.customerPhone||o.userPhone) === phone)
+            found.set((o.orderId||"")+"|"+(o.trxId||""), Object.assign({}, o, {_status: status}));
+        });
+      });
+    }
+    const list = Array.from(found.values()).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+    if (!list.length){
+      box.innerHTML = `<p style="color:var(--mut);line-height:1.65">${bn?"এই নম্বরে এখনো কোনো অর্ডার নেই। অর্ডার করলেই এখানে সব অর্ডার দেখতে পাবেন।":"No orders yet for this number. Your orders will appear here."}</p>`;
+      return;
+    }
+    box.innerHTML = list.map(o=>`<div class="sumbox">
+      <div class="sumrow"><b>${esc(o.productName||"")}</b><b>${esc(o._status)}</b></div>
+      <div class="sumrow"><span class="mut">Order ID</span><span>${esc(o.orderId||"")}</span></div>
+      <div class="sumrow"><span class="mut">${bn?"দাম":"Price"}</span><b>$${esc(o.usd)} / ${fmtBdt(o.bdt)}</b></div>
+      <div class="sumrow"><span class="mut">${bn?"পেমেন্ট":"Payment"}</span><span>${esc(o.paymentMethod||"")} • TrxID ${esc(o.trxId||"")}</span></div>
+      <div class="sumrow"><span class="mut">${bn?"তারিখ":"Date"}</span><span>${esc(o.timestamp||"")}</span></div>
+    </div>`).join("");
+  }catch(e){
+    box.innerHTML = `<p style="color:var(--mut)">${bn?"অর্ডার আনতে সমস্যা হয়েছে — আবার চেষ্টা করুন।":"Could not load orders — try again."}</p>`;
+  }
 }
 
 /* ---- announcements / terms ---- */
