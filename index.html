@@ -343,7 +343,7 @@ const I18N = {
     offline:"Live data could not load — showing the saved product list.",retry:"Retry"}
 };
 let lang = localStorage.getItem("pzb_lang") || "bn";
-let settings = Object.assign({}, DEFAULT_SETTINGS);
+let settings = Object.assign({}, DEFAULT_SETTINGS, {theme: localStorage.getItem("pzb_theme") || DEFAULT_SETTINGS.theme});
 let products = [];           // [{key, ...product}]
 let db = null, liveOk = false;
 const state = {q:"", cat:"All", sort:"featured", band:"all"};
@@ -518,6 +518,7 @@ function renderAll(){
 }
 function applyTheme(){
   const th = settings.theme || "pink-violet";
+  try{ localStorage.setItem("pzb_theme", th); }catch(e){}
   if (th === "pink-violet") document.documentElement.removeAttribute("data-theme");
   else document.documentElement.setAttribute("data-theme", th);
 }
