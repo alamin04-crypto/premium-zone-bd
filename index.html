@@ -337,6 +337,18 @@ function categories(){
   products.forEach(p=>{ const c=categoryOf(p); if(!set.includes(c)) set.push(c); });
   return set.sort();
 }
+function popularRank(p){
+  const n = String(p.name||"").toLowerCase();
+  if (n.includes("chatgpt") || n.includes("codex")) return 0;
+  if (n.includes("gemini") || n.includes("google ai")) return 1;
+  if (n.includes("muse")) return 2;
+  if (n.includes("claude")) return 3;
+  if (n.includes("capcut")) return 4;
+  if (n.includes("lovable")) return 5;
+  if (n.includes("canva")) return 6;
+  if (n.includes("veo")) return 7;
+  return 99;
+}
 function filtered(){
   let list = products.slice();
   if (state.cat !== "All") list = list.filter(p=>categoryOf(p)===state.cat);
@@ -352,6 +364,9 @@ function filtered(){
   else if (state.sort==="high") list.sort((a,b)=>priceOf(b).usd-priceOf(a).usd);
   else if (state.sort==="stock") list.sort((a,b)=>(b.stock||0)-(a.stock||0));
   else if (state.sort==="name") list.sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+  else list.sort((a,b)=> popularRank(a)-popularRank(b)
+    || ((b.stock>0)-(a.stock>0))
+    || String(a.name).localeCompare(String(b.name)));
   return list;
 }
 function cardHtml(p){
