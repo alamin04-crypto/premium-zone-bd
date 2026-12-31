@@ -208,7 +208,7 @@ const FIREBASE_CONFIG = {
       appId: "1:572445033374:web:ab683a7e9d57c70a1dcc8f",
       measurementId: "G-5RMSTHTQMS"
     };
-const DEFAULT_SETTINGS = {"usdToBdt": 129.0, "markupPercent": 40, "bkash": "01872810600", "nagad": "", "whatsapp": "8801872810600", "telegram": "amin_support99", "noticeBn": "bKash / Nagad পেমেন্টে অর্ডার করুন — পেমেন্ট যাচাইয়ের পর ইনস্ট্যান্ট ডেলিভারি", "noticeEn": "Order with bKash / Nagad — instant delivery after payment verification", "announcements": []};
+const DEFAULT_SETTINGS = {"usdToBdt": 130, "markupPercent": 40, "bkash": "01872810600", "nagad": "", "whatsapp": "8801872810600", "telegram": "amin_support99", "noticeBn": "bKash / Nagad পেমেন্টে অর্ডার করুন — পেমেন্ট যাচাইয়ের পর ইনস্ট্যান্ট ডেলিভারি", "noticeEn": "Order with bKash / Nagad — instant delivery after payment verification", "announcements": []};
 const FALLBACK_PRODUCTS = [
       { id: 1, name: "Lenny Products Offers (8 plans)", baseUsd: 2.00, stock: 8, image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500&q=80", desc_bn: "৮টি প্রিমিয়াম সার্ভিস বান্ডেল আনলকড লাইসেন্স অ্যাক্টিভেশন।", desc_en: "8 Premium service bundle unlocked license activation.", highlight_bn: "⚠️ সতর্কতা: ইনস্ট্যান্ট ডেলিভারি ও ফুল ভ্যালিডিটি সাপোর্ট প্রদান করা হবে।", highlight_en: "⚠️ Notice: Instant delivery with full warranty & validity support." },
       { id: 2, name: "Email Accounts (2 plans)", baseUsd: 0.20, stock: 3016, image: "https://images.unsplash.com/photo-1596526131083-e8c633c948d2?w=500&q=80", desc_bn: "ফুল ভেরিফাইড ওয়েবমেইল সাপোর্ট সহ ফ্রেশ বাল্ক মেইল অ্যাকাউন্ট।", desc_en: "Fully verified webmail supported fresh bulk mail accounts.", highlight_bn: "⚠️ সতর্কতা: ক্লিন আইপিতে তৈরি, কোনো নম্বর ভেরিফিকেশন লাগবে না।", highlight_en: "⚠️ Notice: Created on clean IPs. No mobile verification required." },
@@ -273,7 +273,7 @@ function toast(msg){ const el=$("toast"); el.textContent=msg; el.classList.add("
 
 /* ---- pricing: retail = base $ × (1 + markup%) ; BDT = retail $ × dollar rate ---- */
 function markup(){ const m = parseFloat(settings.markupPercent); return isFinite(m) ? m : 40; }
-function rate(){ const r = parseFloat(settings.usdToBdt); return isFinite(r) && r>0 ? r : 129; }
+function rate(){ const r = parseFloat(settings.usdToBdt); return isFinite(r) && r>0 ? r : 130; }
 function priceOf(p){
   const base = parseFloat(p.baseUsd) || 0;
   const usd = base * (1 + markup()/100);
